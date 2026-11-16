@@ -846,6 +846,8 @@ def frame_camera(cam, key, wall, lo, hi, lens=60, elev=1.0, minrad=0.35):
 # ============================================================================= DETAILS: extra helpers
 from math import copysign
 
+import utils.transport
+import utils.session
 RX90 = (pi / 2, 0, 0)          # local XY slab -> standing in XZ (thickness along -Y)
 RYZ = (pi / 2, 0, pi / 2)      # local XY slab -> standing in YZ (local x->Y, y->Z, z->X)
 
