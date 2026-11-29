@@ -175,25 +175,6 @@ a.inline { color: var(--coral-deep); font-weight: 700; }
 body.is-touch .progress { bottom: auto; top: max(70px, calc(env(safe-area-inset-top) + 64px)); left: max(16px, env(safe-area-inset-left)); }
 body.is-touch .prompt { bottom: max(170px, calc(env(safe-area-inset-bottom) + 160px)); }
 
-/* ---------- classic view ---------- */
-.classic { position: fixed; inset: 0; overflow: auto; background: var(--cream); z-index: 40; overscroll-behavior: contain; }
-.classic-inner { max-width: 1040px; margin: 0 auto; padding: 32px max(20px, env(safe-area-inset-right)) 80px max(20px, env(safe-area-inset-left)); }
-.classic-top { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; background: var(--cream); z-index: 2; border-bottom: 1.5px solid var(--line); }
-.classic h1 { font: 700 clamp(40px, 6vw, 72px)/1 var(--display); letter-spacing: -0.02em; margin: 40px 0 16px; text-wrap: balance; }
-.classic h1 em { font-style: normal; color: var(--coral); }
-.classic h2 { font: 700 32px/1.1 var(--display); margin: 64px 0 18px; text-wrap: balance; }
-.classic h3 { font: 600 20px/1.2 var(--display); margin: 0 0 6px; }
-.classic p { max-width: 68ch; color: #45404A; }
-.c-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-.c-card { padding: 20px; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); min-width: 0; }
-.c-card .shot { margin-bottom: 14px; }
-.c-hero { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: center; }
-@media (min-width: 820px) { .c-hero { grid-template-columns: 1.4fr 0.8fr; } }
-.c-hero img { width: 100%; border-radius: 28px; aspect-ratio: 4 / 5; object-fit: cover; background: var(--pink); }
-.c-row { display: grid; gap: 6px 24px; padding: 18px 0; border-top: 1.5px solid var(--line); }
-@media (min-width: 720px) { .c-row { grid-template-columns: 220px 1fr; } }
-.c-row .kicker { margin-top: 4px; }
-
 @media (max-width: 720px) {
   .title { align-items: end; background: linear-gradient(0deg, rgba(251, 246, 240, 0.96) 0%, rgba(251, 246, 240, 0.85) 55%, rgba(251, 246, 240, 0) 85%); }
   .title-card { margin: 0; }
@@ -208,7 +189,7 @@ body.is-touch .prompt { bottom: max(170px, calc(env(safe-area-inset-bottom) + 16
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
 
-/* contact form (lighthouse panel and classic view) */
+/* contact form (lighthouse panel) */
 .contact-form { display: grid; gap: 12px; margin: 16px 0 8px; max-width: 520px; }
 .contact-form label { display: grid; gap: 6px; }
 .contact-form label span { font: 700 12px var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }

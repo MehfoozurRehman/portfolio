@@ -1,4 +1,4 @@
-// HUD, prompt, toasts, world-anchored bubbles, panels (built from the real content), map and classic view.
+// HUD, prompt, toasts, world-anchored bubbles, panels (built from the real content) and map.
 import * as THREE from 'three';
 import { profile, hero, about, services, process, work, experience, education, stack, testimonials, contact, socials } from '@shared/content.js';
 import github from '../data/github.json';
@@ -23,13 +23,12 @@ export class UI {
     this.onClose = null;
     this.panelOpen = false;
     $('#panel-close').addEventListener('click', () => this.closePanel());
-    addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (this.panelOpen) this.closePanel(); else if (!$('#map').hidden) this.closeMap(); else if (!$('#classic').hidden) this.closeClassic(); } });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (this.panelOpen) this.closePanel(); else if (!$('#map').hidden) this.closeMap(); } });
     $('#brand-img').src = profile.portrait;
     $('#map-close').addEventListener('click', () => this.closeMap());
     $('#map').addEventListener('click', (e) => { if (e.target.id === 'map') this.closeMap(); });
     this.panelBody.addEventListener('click', (e) => this.handlePanelClick(e));
     bindContactForms(this.panelBody);
-    bindContactForms($('#classic'));
     // Outbound links (projects, socials, WhatsApp, GitHub) from anywhere in the UI.
     addEventListener('click', (e) => {
       const a = e.target.closest('a[href^="http"]');
@@ -133,8 +132,6 @@ export class UI {
     }
     const go = e.target.closest('[data-panel]');
     if (go) { e.preventDefault(); this.openPanel(go.dataset.panel, { onClose: this.onClose }); }
-    const act = e.target.closest('[data-act]');
-    if (act) { e.preventDefault(); this.onAction?.(act.dataset.act); }
   }
   selectText(el) {
     if (!el) return;
@@ -155,7 +152,7 @@ export class UI {
         <p>${esc(about.body[0])}</p>
         <h3>What I bring</h3>
         ${about.highlights.map((h) => `<div class="pair"><dt>${esc(h.title)}</dt><dd>${esc(h.text)}</dd></div>`).join('')}
-        <div class="actions"><button class="btn btn-primary btn-small" data-panel="contact">Let's build</button><button class="btn btn-ghost btn-small" data-act="classic">Read the full story</button></div>`;
+        <div class="actions"><button class="btn btn-primary btn-small" data-panel="contact">Let's build</button></div>`;
     }
     if (kind === 'service') {
       const s = services.items.find((x) => x.id === arg);
@@ -262,52 +259,4 @@ export class UI {
     this.mapOpen = true;
   }
   closeMap() { $('#map').hidden = true; this.mapOpen = false; }
-
-  // ---------- classic view ----------
-  openClassic() {
-    const el = $('#classic');
-    if (!el.dataset.ready) {
-      el.innerHTML = classicHTML();
-      el.dataset.ready = '1';
-      el.addEventListener('click', (e) => {
-        if (e.target.closest('[data-close-classic]')) this.closeClassic();
-        const copy = e.target.closest('[data-copy]');
-        if (copy) { try { navigator.clipboard.writeText(copy.dataset.copy).then(() => { copy.textContent = 'Copied'; setTimeout(() => (copy.textContent = 'Copy'), 1500); }, () => this.selectText(copy.previousElementSibling)); } catch { this.selectText(copy.previousElementSibling); } }
-      });
-    }
-    el.hidden = false;
-    el.focus({ preventScroll: true });
-    this.classicOpen = true;
-    track('classic_view_open');
-  }
-  closeClassic() { $('#classic').hidden = true; this.classicOpen = false; }
-}
-
-function classicHTML() {
-  return `<div class="classic-inner">
-    <div class="classic-top"><b style="font:700 18px var(--display)">${esc(profile.name)}</b><button class="btn btn-primary btn-small" data-close-classic>Back to the isles</button></div>
-    <section class="c-hero">
-      <div><p class="kicker">${esc(profile.availability)}</p><h1>Products built from <em>idea</em> to launch.</h1><p>${esc(hero.intro)}</p>
-      <div class="stats" style="max-width:520px">${hero.stats.map((s) => `<div><b>${esc(s.value)}</b><small>${esc(s.label)}</small></div>`).join('')}</div></div>
-      <img src="${profile.portrait}" alt="Portrait of ${esc(profile.name)}">
-    </section>
-    <h2>${esc(about.heading)}</h2>${about.body.map((p) => `<p>${esc(p)}</p>`).join('')}
-    <div class="c-grid">${about.highlights.map((h) => `<div class="c-card"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')}</div>
-    <h2>${esc(services.heading)}</h2><p>${esc(services.intro)}</p>
-    <div class="c-grid">${services.items.map((s) => `<div class="c-card"><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p></div>`).join('')}</div>
-    <h2>${esc(process.heading)}</h2>${process.steps.map((p, i) => `<div class="c-row"><p class="kicker">Step ${i + 1}</p><div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div></div>`).join('')}
-    <h2>${esc(work.heading)}</h2>
-    <div class="c-grid">${work.projects.map((p) => `<article class="c-card"><img class="shot" src="${p.image}" alt="${esc(p.name)} preview"><p class="kicker">${esc(p.category)}</p><h3>${esc(p.title)}</h3><p><b>${esc(p.result)}</b></p><p>${esc(p.summary)}</p><ul class="chips">${p.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>${p.url ? `<a class="inline" href="${p.url}" target="_blank" rel="noopener">Visit ${esc(p.urlLabel)} ↗</a>` : ''}</article>`).join('')}</div>
-    <h2>${esc(experience.heading)}</h2>${experience.items.map((x) => `<div class="c-row"><p class="kicker">${esc(x.period)}</p><div><h3>${esc(x.role)}, ${esc(x.company)}</h3><p>${esc(x.summary)}</p></div></div>`).join('')}
-    <div class="c-row"><p class="kicker">${esc(education.period)}</p><div><h3>${esc(education.degree)}</h3><p>${esc(education.school)}</p></div></div>
-    <h2>${esc(stack.heading)}</h2><div class="c-grid">${stack.groups.map((g) => `<div class="c-card"><h3>${esc(g.label)}</h3><ul class="chips">${g.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>
-    <h2>GitHub</h2><p>${(github.total?.lastYear ?? 0).toLocaleString('en-US')} contributions in the last year across ${esc(github.user.publicRepos)} public repositories.</p>
-    <h2>${esc(testimonials.heading)}</h2><div class="c-grid">${testimonials.items.map((t) => `<blockquote class="c-card" style="margin:0"><p class="quote">"${esc(t.quote)}"</p><p><b>${esc(t.name)}</b>, ${esc(t.role)}</p></blockquote>`).join('')}</div>
-    <h2>${esc(contact.heading)}</h2><p>${esc(contact.body)}</p>
-    ${contactFormHTML('classic')}
-    <p class="contact-or">Or reach me directly</p>
-    <div style="max-width:520px"><div class="copyline"><span>${esc(profile.email)}</span><button type="button" data-copy="${esc(profile.email)}">Copy</button></div><div class="copyline"><span>${esc(profile.phone)}</span><button type="button" data-copy="${esc(profile.phone)}">Copy</button></div></div>
-    <div class="actions"><a class="btn btn-primary" href="${profile.whatsapp}" target="_blank" rel="noopener">Message on WhatsApp ↗</a></div>
-    <div class="socials">${socials.map((s) => `<a href="${s.href}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join('')}</div>
-  </div>`;
 }

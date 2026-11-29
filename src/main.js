@@ -35,8 +35,8 @@ function webglOK() {
 
 async function boot() {
   if (!webglOK()) {
-    $('#loader').classList.add('is-done');
-    ui.openClassic();
+    $('#loader-pct').textContent = '';
+    $('.loader-text').textContent = 'This world needs WebGL, which your browser does not support. Please try a different browser or device.';
     return;
   }
   const canvas = $('#scene');
@@ -157,8 +157,6 @@ async function boot() {
     }
   };
   $('#start').addEventListener('click', startGame);
-  $('#classic-open-title').addEventListener('click', () => ui.openClassic());
-  $('#btn-classic').addEventListener('click', () => ui.openClassic());
   $('#brand').addEventListener('click', () => game.openPanel('about'));
   $('#btn-contact').addEventListener('click', () => game.openPanel('contact'));
   $('#btn-map').addEventListener('click', () => ui.openMap(world, player, (id) => game.goTo(id)));
@@ -172,7 +170,6 @@ async function boot() {
   input.on('key', (k) => {
     if (titleMode && (k === 'enter' || k === ' ')) { startGame(); return; }
     if (k === 'm' && !titleMode) { if (ui.mapOpen) ui.closeMap(); else ui.openMap(world, player, (id) => game.goTo(id)); }
-    if (k === 'c' && !titleMode) { if (ui.classicOpen) ui.closeClassic(); else ui.openClassic(); }
     if (k === 'n' && !titleMode) day.next();
   });
 
@@ -199,7 +196,7 @@ async function boot() {
     globalUniforms.uTime.value += dt;
     const f = input.consume();
     input.jumpNow = f.jump;
-    input.enabled = !titleMode && !ui.classicOpen && !ui.mapOpen;
+    input.enabled = !titleMode && !ui.mapOpen;
     if (titleMode) {
       titleYaw += dt * (reduced ? 0 : 0.035);
       cam.yaw = cam.yawTarget = titleYaw;
@@ -299,6 +296,5 @@ async function boot() {
 boot().catch((e) => {
   console.error(e);
   $('#loader-pct').textContent = '';
-  $('.loader-text').textContent = 'Something went wrong loading the world. Opening the classic view.';
-  setTimeout(() => { $('#loader').classList.add('is-done'); ui.openClassic(); }, 1200);
+  $('.loader-text').textContent = 'Something went wrong loading the world. Please refresh the page to try again.';
 });

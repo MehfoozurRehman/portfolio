@@ -44,7 +44,6 @@ export class Game {
     this.setupBall();
     this.setupBulbs();
     this.setupLighthouse();
-    this.ui.onAction = (a) => { if (a === 'classic') this.ui.openClassic(); };
     this.footSide = 1;
     this.player.on('step', (s) => {
       this.audio.step(s.surface, s.run);

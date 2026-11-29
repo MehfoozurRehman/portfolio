@@ -18,10 +18,9 @@ Reference look: the owner's image of a pastel clay diorama (hexagonal islands on
 - Small life: dust puffs when running, footstep sounds that change on grass, sand, wood and stone, a splash ring when stepping into shallow water, a little bounce on landing, head turns toward nearby interactables and NPCs.
 
 ## Controls
-- **Keyboard:** WASD or arrows to move, Shift to run, Space to jump, E or Enter to interact (hold to launch a project), Esc to close panels, M for the map, C for classic view.
+- **Keyboard:** WASD or arrows to move, Shift to run, Space to jump, E or Enter to interact (hold to launch a project), Esc to close panels, M for the map.
 - **Mouse:** click the ground to walk there (with steering around obstacles); click an interactable to walk to it and use it. Drag to orbit the camera a little; wheel to zoom within limits.
 - **Touch:** on-screen joystick on the left, action and jump buttons on the right, tap-to-walk anywhere, pinch to zoom.
-- **Never stuck:** a "Classic view" button opens the whole portfolio as a clean scrolling page, for visitors who do not want to play.
 
 ## Camera
 Diorama camera like the reference: a long lens (about 28 degree field of view), high three-quarter angle, following the character with damping and a small lead in the direction of travel. It eases in when you interact and frames the thing you use (sitting on a bench looks out to sea; the slide gets a side view). Gentle limits so the world always reads as a model.
@@ -51,7 +50,7 @@ Hexagonal islands (pointy-top hex tiles, 2 m circumradius) on pastel water, join
 
 ## Content rules
 - Every fact comes from `shared/content.js` and the build-time GitHub data. No invented metrics, clients or quotes.
-- Cards are short: a title, one result line, three chips, and buttons ("Open case study", "Visit"). Long text lives in the case-study panel and the classic view.
+- Cards are short: a title, one result line, three chips, and buttons ("Open case study", "Visit"). Long text lives in the case-study panel.
 - Real screenshots appear on in-world billboards (Schooliee, DSME, LeadProfit) and in case-study panels.
 
 ## Look (see ASSETS.md for the art bible)

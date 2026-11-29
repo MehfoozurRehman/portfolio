@@ -1,6 +1,6 @@
 # Launch Isles: Mehfooz-ur-Rehman's portfolio
 
-A playable 3D portfolio. Visitors walk a small character (me) around a pastel clay world. Every island is something I built. You can launch the projects, sit on the benches, take the slide, wade into the shallows, and say hello at the lighthouse. There is a GitHub Garden that grows from my real contribution calendar. A **Classic view** button shows the same content as a plain, accessible page.
+A playable 3D portfolio. Visitors walk a small character (me) around a pastel clay world. Every island is something I built. You can launch the projects, sit on the benches, take the slide, wade into the shallows, and say hello at the lighthouse. There is a GitHub Garden that grows from my real contribution calendar.
 
 Live: https://mehfooz-ur-rehman.web.app (archives: v9 https://mehfoozurrehmanv9.web.app, v8 https://mehfoozurrehmanv8.web.app)
 
@@ -15,7 +15,7 @@ Live: https://mehfooz-ur-rehman.web.app (archives: v9 https://mehfoozurrehmanv9.
 
 - `src/world/`: hex-tile islands, buildings, props, ambient life (townsfolk in shalwar kameez, ducks, a rickshaw…), the GitHub Garden.
 - `src/game/`: player controller (coyote time, jump buffering, seats sampled from the sit clip), 2D collision against ground footprints, a dense A* navigation grid for click-to-walk, interactions and demos.
-- `src/ui/`: HUD, panels, map, touch controls, Classic view.
+- `src/ui/`: HUD, panels, map, touch controls.
 - `src/shared/content.js`: all portfolio content (projects, services, story, links).
 - `src/data/github.json`: refreshed before every build by `scripts/fetch-github.mjs`. If GitHub can't be reached, the existing file is kept.
 
