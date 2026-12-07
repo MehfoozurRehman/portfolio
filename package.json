@@ -22,7 +22,7 @@
     "@gltf-transform/extensions": "4.5.1",
     "@gltf-transform/functions": "4.5.1",
     "pdfkit": "^0.21.0",
-    "puppeteer-core": "25.19.0",
+    "puppeteer-core": "26.0.0",
     "vite": "6.4.6"
   },
   "packageManager": "pnpm@11.29.0"
