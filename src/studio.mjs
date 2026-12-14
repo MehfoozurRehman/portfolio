@@ -47,7 +47,16 @@ function page(content, sub) {
 <link rel="icon" href="assets/mr.svg">
 <link rel="stylesheet" href="studio.css"><script defer src="site.js"></script><script defer src="flow.js"></script><script defer src="studio.js"></script></head>
 <body id="top" class="paper ${sub ? 'sub' : ''}"><a class="skip" href="#main">Skip to content</a>${header(sub)}<main id="main">${content}</main>
-<footer class="wrap"><span>© 2026 Mehfooz-ur-Rehman</span><a href="#top">Back to top ${icon('up')}</a></footer></body></html>`;
+<footer class="wrap"><span>© 2026 Mehfooz-ur-Rehman</span><a href="#top">Back to top ${icon('up')}</a></footer>
+<script>
+  if (location.hostname === 'mehfooz-ur-rehman.web.app') {
+    const analytics = document.createElement('script');
+    analytics.async = true;
+    analytics.src = 'https://scripts.simpleanalyticscdn.com/latest.js';
+    document.head.appendChild(analytics);
+  }
+</script>
+</body></html>`;
 }
 function intro() {
   const art =
