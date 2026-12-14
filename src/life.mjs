@@ -1,0 +1,72 @@
+export const story = [
+  [
+    'Samundri · Faisalabad, Pakistan',
+    'My father’s computer classes',
+    'I grew up in the city of Samundri. My father taught computer classes in schools and later moved to a vocational institute, where he still teaches. Computers have been part of my life for as long as I can remember.',
+    'r0',
+  ],
+  [
+    'Before I finished college',
+    'Six months of drawing in AutoCAD',
+    'I was an average student. I took computer science through matric and intermediate, learned my way around Microsoft Office and signed up for a six-month AutoCAD course. Long before I was laying out screens, I was drawing plans.',
+    'r1',
+  ],
+  [
+    'TEVTA · Samundri',
+    'My turn to teach',
+    'After intermediate, I spent six to eight months teaching AutoCAD at TEVTA’s training centre in Samundri. I also worked there as a computer lab attendant. For a little while, my father and I were both teachers.',
+    'r2',
+  ],
+  [
+    'Electrical training',
+    'Two years learning electrical work',
+    'After studying civil surveying, I took a two-year electrical course that combined classroom study with hands-on work. When the course ended, I spent another six months working in an electrical shop.',
+    'q2',
+  ],
+  [
+    '2019 – 2023 · Virtual University of Pakistan',
+    'Three friends, three paths',
+    'I stayed in Samundri for my computer science degree. That’s where I met Arslan and Fahad. I spent my free time learning HTML, CSS and JavaScript. Arslan became a UI/UX designer and later moved abroad. Fahad worked in registrations before joining his father’s gold shop. I stayed with software.',
+    'friends',
+  ],
+  [
+    'Third semester · Buy Tech Zone & Devscot',
+    'Two jobs in one day',
+    'In our third semester, the three of us joined Devscot as interns. Our first project was AIDA Pro, a hiring platform. At the same time, I had a day job researching products for a US seller at Buy Tech Zone. For six months, I kept the same routine.',
+    'q1',
+    'aida',
+    [
+      ['9 am – 5 pm', 'I looked for products we could resell on Amazon at a profit.'],
+      ['6 pm – 10 pm', 'I worked on AIDA Pro at the software house.'],
+      ['Often until 4 am', 'I kept coding. At nine, I’d start again.'],
+    ],
+  ],
+  [
+    '2023 – 2024 · LeadProfit',
+    'The other side of the deal',
+    'The US seller’s business partner ran LeadProfit. A few years after my research job, I came back as a developer. This time I was building the dashboard sellers used to follow a deal through the sale, shipping costs and the profit left over.',
+    'r4',
+    'leadprofit',
+  ],
+  [
+    'Fiverr · DSME',
+    'From fixing bugs to building a backend',
+    'Our team took on Fiverr projects for a while. One client and I used VS Code Live Share to track a React bug down to a state hook. We also spent about three years working with DSME, another software house. We built frontends for their clients, then took on DSME’s own site, including the backend.',
+    'r3',
+    'dsme',
+  ],
+  [
+    'Schooliee · Pakistan',
+    'Back at school, in the accounts office',
+    'My father teaches, and I’d taught too. But the problem that got us building Schooliee was in the accounts office. Schools in Pakistan were struggling to manage their finances. When a parent paid for two children at once, the school needed to know exactly what each child still owed.',
+    'r5',
+    'schooliee',
+  ],
+  [
+    'Today · Risala',
+    'Twenty domains, barely any mail',
+    'A client had about twenty domains. Some addresses might get a sign-in code or an enquiry once or twice a month. Even ten messages felt like too little to justify a monthly fee for each mailbox. We built Risala so the cost of email could follow how much people actually use it.',
+    'q0',
+    'risala',
+  ],
+];

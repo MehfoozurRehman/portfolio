@@ -1,45 +1,26 @@
-# Launch Isles: Mehfooz-ur-Rehman's portfolio
+# Mehfooz-ur-Rehman
 
-A playable 3D portfolio. Visitors walk a small character (me) around a pastel clay world. Every island is something I built. You can launch the projects, sit on the benches, take the slide, wade into the shallows, and say hello at the lighthouse. There is a GitHub Garden that grows from my real contribution calendar.
+[Live portfolio](https://mehfooz-ur-rehman.web.app) with an illustrated timeline and seven case studies.
 
-Live: https://mehfooz-ur-rehman.web.app (archives: v9 https://mehfoozurrehmanv9.web.app, v8 https://mehfoozurrehmanv8.web.app)
+## Run locally
 
-## Stack
+Use Node.js 24 or newer and the pnpm version pinned in `package.json`.
 
-- **Three.js r171** for rendering, with a custom water shader, a day/golden/night cycle, adaptive post-processing and instanced scatter.
-- **GSAP** for camera moves and UI motion.
-- **Vite 6** for the static build, served from Firebase Hosting.
-- **Blender 5** for the asset packs (`src/models/*.glb`), built headless from the Python scripts in `blender/`.
-
-## How it works
-
-- `src/world/`: hex-tile islands, buildings, props, ambient life (townsfolk in shalwar kameez, ducks, a rickshaw…), the GitHub Garden.
-- `src/game/`: player controller (coyote time, jump buffering, seats sampled from the sit clip), 2D collision against ground footprints, a dense A* navigation grid for click-to-walk, interactions and demos.
-- `src/ui/`: HUD, panels, map, touch controls.
-- `src/shared/content.js`: all portfolio content (projects, services, story, links).
-- `src/data/github.json`: refreshed before every build by `scripts/fetch-github.mjs`. If GitHub can't be reached, the existing file is kept.
-
-## Commands
-
-```bash
-pnpm install
-pnpm dev            # local dev server
-pnpm build          # refresh GitHub data + production build to dist/
-pnpm preview        # serve dist/
-pnpm generate:cv    # rebuild public/cv.pdf from scripts/cv-content.mjs
-node tools/shoot.mjs dist shots/check --scenario tools/tests/check.json --wait 0   # headless playtest
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-The playtest needs a local Chrome or Edge (puppeteer-core). `check.json` runs the layout overlap check and random walk-reachability routes through the `window.__game` test hook.
+Open [localhost on port 5187](http://127.0.0.1:5187). The dev server rebuilds on changes to `src/`, `assets/` and `fonts/`.
 
-## Deploy
+## Edit and verify
 
-Pushing to `main` builds and deploys through `.github/workflows/firebase-hosting-merge.yml`. A daily scheduled rebuild keeps the GitHub Garden current. To deploy by hand:
+- Edit the timeline in `src/life.mjs` and project data in `src/content.mjs`. The page templates start in `src/studio.mjs`.
+- Run `pnpm test` to build the site and check links, responsive layouts, demos and motion in a headless browser. It uses Microsoft Edge on Windows by default. Set `CHROME_PATH` to another Chromium executable if needed. Test screenshots go to `shots/`.
+- Run `pnpm generate:cv` with [uv](https://docs.astral.sh/uv/) installed to regenerate the PDF in `assets/`. The PDF is checked in, so regular builds only need Node.js.
 
-```bash
-pnpm build && firebase deploy --only hosting --project mehfooz-ur-rehman
-```
+## Publish
 
-`firebase.json` deploys to the main site and the v9 archive. The v8 (Astro) and older archives are not in the config, so deploys never touch them.
+`pnpm build` recreates `dist/` from the source files. Run `pnpm preview` to serve that build on port 5187 after stopping the dev server.
 
-Design notes are in `docs/DESIGN.md`, asset notes in `docs/ASSETS.md`, and the play-test sweep in `docs/FIXLIST.md`.
+GitHub Actions builds and deploys pushes to `main` to Firebase Hosting. For a manual production deployment, sign in with the Firebase CLI and run `pnpm run deploy`. Only `dist/` is served.

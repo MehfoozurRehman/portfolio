@@ -1,0 +1,6 @@
+# Preserve the bytes of text files copied directly into the published site.
+src/*.js text eol=lf
+src/*.css text eol=lf
+fonts/*.txt text eol=lf
+assets/*.svg text eol=lf
+*.pdf binary

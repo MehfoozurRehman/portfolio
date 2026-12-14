@@ -27,8 +27,7 @@ yarn-error.log*
 .yarn
 /.firebase
 .vercel
-# playtest output
-/dist
+# Browser test output and local exports
 /shots
 
 # session working copy of the 3D build (concepts, scratch), not part of the site
@@ -38,3 +37,6 @@ yarn-error.log*
 
 .env*
 !.env.example
+
+# Local design drafts and unpublished references
+/.local-archive/

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://mehfooz-ur-rehman.web.app/sitemap.xml
