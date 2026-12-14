@@ -54,6 +54,7 @@ try {
     console.log('Testing', id);
     await page.setViewport({ width: 1440, height: 900 });
     await go(id);
+    assert.equal(await page.evaluate(() => document.getAnimations().length), 0, 'Reduced motion on load');
     assert.equal((await page.$$('main>section')).length, 10);
     assert.equal(await page.$eval('h1', (e) => e.textContent), 'Mehfooz-ur-Rehman.');
     assert.equal((await page.$$('.memory')).length, story.length);
@@ -178,6 +179,10 @@ try {
     await motion(true);
     await page.setViewport({ width: 1280, height: 800 });
     await go(id);
+    const wisps = await page.$eval('.steam', (steam) =>
+      steam.getAnimations({ subtree: true }).map((wisp) => wisp.effect.getComputedTiming().endTime),
+    );
+    assert(wisps.length > 0 && wisps.every((end) => end < 5000), 'Steam comes to rest within five seconds');
     const position = () => page.evaluate(() => scrollY);
     const at = (y) =>
       page.waitForFunction((expected) => Math.abs(scrollY - expected) < 1, { timeout: 3500 }, y);

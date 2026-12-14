@@ -25,7 +25,7 @@ const paths = {
   code: 'm6 7-5 5 5 5M18 7l5 5-5 5M14 3l-4 18',
 };
 const icon = (k) => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`;
-const monogram = `<svg class="mark" aria-hidden="true" viewBox="0 0 50 38"><path d="M3 32 14 6l7 21L34 6l3 26" stroke-width="5.5"/><path d="m44 4 1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="currentColor"/></svg>`;
+const monogram = `<svg class="mark" aria-hidden="true" viewBox="0 0 50 38"><path pathLength="1" d="M3 32 14 6l7 21L34 6l3 26" stroke-width="5.5"/><path d="m44 4 1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="currentColor"/></svg>`;
 const ext = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name} ${icon('arrow')}</a>`;
 const cv = `<a href="assets/Mehfooz-ur-Rehman.pdf" download>Résumé ${icon('download')}</a>`;
 const place = `<div class="place">${icon('pin')} Samundri, Pakistan <span></span> <div><time></time> PKT</div></div>`;
@@ -59,9 +59,15 @@ function page(content, sub) {
 </body></html>`;
 }
 function intro() {
-  const art =
-    '<img class="portrait" src="assets/portrait-pencil.webp" fetchpriority="high" width="1536" height="1024" alt="Pencil portrait of Mehfooz-ur-Rehman working at his laptop in Samundri">';
-  const lead = `<div class="salam">Salam, I’m<svg viewBox="0 0 32 29" aria-hidden="true"><path pathLength="1" d="M3 16 7 3m3 17L23 6m-9 20 14-5"/></svg></div><h1 aria-label="Mehfooz-ur-Rehman">Mehfooz<span class="sr">-</span><br>ur-Rehman<span>.</span></h1><p>I’m a <strong>full-stack developer</strong> from Samundri. For six years I’ve built web, mobile and desktop apps and the services behind them.</p>`;
+  const art = `<div class="desk-scene">
+<img class="portrait" src="assets/portrait-pencil.webp" fetchpriority="high" width="1536" height="1024" alt="Pencil portrait of Mehfooz-ur-Rehman working at his laptop in Samundri">
+<svg class="steam" viewBox="0 0 1536 1024" aria-hidden="true">
+  <path pathLength="1" d="M945 823C921 781 988 775 945 724Q925 698 950 674"/>
+  <path pathLength="1" d="M968 823C1008 774 919 766 969 701Q985 680 968 660"/>
+  <path pathLength="1" d="M991 823C971 782 1020 777 992 732"/>
+</svg></div>`;
+  const underline = `<svg class="flourish" aria-hidden="true" viewBox="0 0 268 18" preserveAspectRatio="none"><path pathLength="1" d="M3 13Q58 4 155 5T265 9Q176 6 107 13" stroke-width="2.4"/><path pathLength="1" d="M9 15Q137 -2 261 8" stroke-width="1" opacity=".55"/></svg>`;
+  const lead = `<div class="salam">Salam, I’m<svg viewBox="0 0 32 29" aria-hidden="true"><path pathLength="1" d="M3 16 7 3m3 17L23 6m-9 20 14-5"/></svg></div><h1 aria-label="Mehfooz-ur-Rehman">Mehfooz<span class="sr">-</span><br>ur-<span class="surname">Rehman${underline}</span><span>.</span></h1><p>I’m a <strong>full-stack developer</strong> from Samundri. For six years I’ve built web, mobile and desktop apps and the services behind them.</p>`;
   return `<section class="intro">${note('branch', 'left', 58)}${note('birds', 'right', 7)}<div class="wrap">
 <div class="greeting">${lead}<div class="cta"><a class="primary" href="#work">See my work ${icon('down')}</a><a href="#journey">My story ${icon('right')}</a></div></div>
 ${art}<div class="baseline">${place}${cv}</div>

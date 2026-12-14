@@ -261,7 +261,6 @@ nav a:hover:after {
 }
 .greeting {
   width: 44%;
-  animation: enter 0.72s cubic-bezier(0.2, 0.7, 0.22, 1);
 }
 .salam {
   font:
@@ -881,9 +880,27 @@ article section h2,
 @view-transition {
   navigation: auto;
 }
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.26s;
+@media (prefers-reduced-motion: no-preference) {
+  /* Let the type clear before the next page appears, keeping the illustration in view. */
+  ::view-transition {
+    background: #fcfbf7;
+  }
+  ::view-transition-old(root) {
+    animation: clear-page 0.13s ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: clear-page 0.23s 0.13s ease-in reverse both;
+  }
+  @keyframes clear-page {
+    to { opacity: 0; }
+  }
+  .study-head .vista {
+    view-transition-name: project-sketch;
+  }
+  ::view-transition-group(project-sketch) {
+    animation-duration: 0.46s;
+    animation-timing-function: cubic-bezier(0.22, 0.74, 0.18, 1);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
@@ -1188,6 +1205,29 @@ article section h2,
   width: 1px;
   background: linear-gradient(transparent, var(--line) 5% 95%, transparent);
   left: -33px;
+}
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .path {
+      view-timeline-name: --journey;
+      view-timeline-inset: 50% 50%;
+    }
+    .path:after {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 -33px;
+      width: 1px;
+      background: linear-gradient(transparent, var(--color) 6% 98%, transparent);
+      opacity: 0.65;
+      transform-origin: top;
+      animation: trace linear both;
+      animation-timeline: --journey;
+    }
+    @keyframes trace {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+  }
 }
 .memory {
   min-height: clamp(315px, 42vh, 490px);
@@ -1588,13 +1628,41 @@ blockquote {
   height: auto;
   pointer-events: none;
 }
-.portrait {
+.desk-scene {
   position: absolute;
   right: -4.5%;
   width: 61%;
   max-width: none;
   top: 50%;
   transform: translateY(-48%);
+  aspect-ratio: 3/2;
+  mix-blend-mode: multiply;
+}
+.desk-scene .portrait,
+.steam {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.steam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #fffdf4;
+  stroke-width: 4;
+  opacity: 0;
+}
+.surname {
+  position: relative;
+}
+.flourish {
+  position: absolute;
+  left: 0;
+  width: 103%;
+  height: 0.24em;
+  bottom: 0.015em;
+  color: var(--color);
+  pointer-events: none;
 }
 .salam {
   position: relative;
@@ -1653,9 +1721,8 @@ blockquote {
   filter: grayscale(1) sepia(0.09) contrast(1.055);
 }
 @media (min-width: 761px) {
-  .portrait {
+  .desk-scene {
     max-height: calc(100% - 177px);
-    object-fit: contain;
   }
   .intro .greeting {
     z-index: 1;
@@ -1665,7 +1732,7 @@ blockquote {
   }
 }
 @media (min-width: 761px) and (max-width: 1050px) {
-  .portrait {
+  .desk-scene {
     right: -5%;
     width: 58%;
   }
@@ -1677,10 +1744,12 @@ blockquote {
   .paper .intro > .wrap {
     padding-bottom: 66px;
   }
-  .portrait {
+  .desk-scene {
     width: 104%;
     margin: 24px -2% 0;
-    position: static;
+    position: relative;
+    right: auto;
+    top: auto;
     max-width: none;
     transform: none;
   }
@@ -1699,9 +1768,80 @@ blockquote {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .salam path {
+  .greeting > * {
+    animation: enter 0.58s cubic-bezier(0.2, 0.7, 0.22, 1) backwards;
+  }
+  .greeting h1 {
+    animation-delay: 60ms;
+  }
+  .greeting p {
+    animation-delay: 130ms;
+  }
+  .greeting .cta {
+    animation-delay: 190ms;
+  }
+  .desk-scene {
+    animation: develop 1.05s ease-out;
+  }
+  @keyframes develop {
+    from { opacity: 0.42; scale: 0.987; }
+    to { opacity: 1; scale: 1; }
+  }
+  .salam path,
+  .mark path:first-child,
+  .flourish path,
+  .note.arrive path {
     stroke-dasharray: 1;
-    animation: sketch 0.52s 0.28s backwards;
+    animation: sketch 0.52s ease-out backwards;
+  }
+  .salam path {
+    animation-delay: 0.26s;
+  }
+  .flourish path {
+    animation: sketch 0.65s 0.38s cubic-bezier(0.46, 0.05, 0.3, 1) backwards;
+  }
+  .flourish path + path {
+    animation-delay: 0.46s;
+  }
+  .mark path:last-child {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: glint 0.44s 0.36s backwards;
+  }
+  .logo:is(:hover, :focus-visible) .mark {
+    transform: rotate(-7deg);
+  }
+  @keyframes glint {
+    from { transform: scale(0) rotate(-65deg); }
+    65% { transform: scale(1.2) rotate(8deg); }
+  }
+  .steam {
+    opacity: 1;
+  }
+  .steam path {
+    stroke-dasharray: 0.48 1;
+    animation: wisp 1.85s 0.54s ease-in-out 2 both;
+  }
+  .steam path:nth-child(2) {
+    animation-delay: 0.85s;
+  }
+  .steam path:last-child {
+    animation-delay: 1.11s;
+    stroke-width: 3;
+  }
+  @keyframes wisp {
+    from { stroke-dashoffset: 0.48; opacity: 0; }
+    35% { opacity: 0.72; }
+    to { stroke-dashoffset: -1; opacity: 0; }
+  }
+  .note.arrive {
+    animation: none;
+  }
+  .note.arrive path {
+    animation: sketch 1.2s cubic-bezier(0.28, 0.02, 0.56, 1) backwards;
+  }
+  .note.arrive path + path {
+    animation-delay: 0.24s;
   }
   @keyframes sketch {
     from {

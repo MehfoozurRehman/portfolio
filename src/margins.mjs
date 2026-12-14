@@ -13,4 +13,4 @@ const drawings = {
     'M13 86L19 67L73 10Q78 7 86 20L30 76ZM20 66L30 76M23 68L77 13M28 72L81 16M68 16L80 26M65 19L77 30M15 81l4 1-3-5zM9 88l40-4-23 6 45-2M30 73l43-47',
 };
 export const note = (name, side, top) =>
-  `<svg class="note ${side} ${name}" style="top:${top}%" aria-hidden="true" viewBox="0 0 100 100"><path d="${drawings[name]}"/><path opacity=".42" transform="translate(1.7 .9) rotate(1)" d="${drawings[name]}"/></svg>`;
+  `<svg class="note ${side} ${name}" style="top:${top}%" aria-hidden="true" viewBox="0 0 100 100"><path pathLength="1" d="${drawings[name]}"/><path pathLength="1" opacity=".42" transform="translate(1.7 .9) rotate(1)" d="${drawings[name]}"/></svg>`;
