@@ -1,4 +1,5 @@
 import { note } from './margins.mjs';
+import { accent } from './accents.mjs';
 import { projects, jobs, quotes, github, linkedin } from './content.mjs';
 import { story } from './life.mjs';
 
@@ -77,7 +78,9 @@ function sketch(key, base) {
     h +
     '" alt="Pencil sketch · ' +
     alt +
-    '"></div>'
+    '">' +
+    accent(key) +
+    '</div>'
   );
 }
 export const preview = (i) => sketch(i === 3 ? 'q0' : i === 6 ? 'q1' : 'w' + i, 'vista');

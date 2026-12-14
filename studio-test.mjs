@@ -55,6 +55,7 @@ try {
     await page.setViewport({ width: 1440, height: 900 });
     await go(id);
     assert.equal(await page.evaluate(() => document.getAnimations().length), 0, 'Reduced motion on load');
+    assert.equal(await page.$('.accents.waiting'), null, 'Static illustrations never wait for a scroll');
     assert.equal((await page.$$('main>section')).length, 10);
     assert.equal(await page.$eval('h1', (e) => e.textContent), 'Mehfooz-ur-Rehman.');
     assert.equal((await page.$$('.memory')).length, story.length);
@@ -183,6 +184,14 @@ try {
       steam.getAnimations({ subtree: true }).map((wisp) => wisp.effect.getComputedTiming().endTime),
     );
     assert(wisps.length > 0 && wisps.every((end) => end < 5000), 'Steam comes to rest within five seconds');
+    assert(
+      await page.$eval('time', (time) => {
+        const hour = Number(time.textContent.slice(0, 2));
+        const sky = hour >= 18 || hour < 6 ? '.moon' : '.sun';
+        return getComputedStyle(document.querySelector('.desk-scene ' + sky)).display !== 'none';
+      }),
+      'The sky matches the Samundri clock',
+    );
     const position = () => page.evaluate(() => scrollY);
     const at = (y) =>
       page.waitForFunction((expected) => Math.abs(scrollY - expected) < 1, { timeout: 3500 }, y);
@@ -202,6 +211,7 @@ try {
     await page.mouse.move(550, 400);
     await page.mouse.wheel({ deltaY: 120 });
     await at(280);
+    await page.waitForSelector('.spread .w0 .accents.ink', { timeout: 2000 });
     await page.evaluate(() => {
       window.scrollTo({ top: 0, behavior: 'instant' });
     });
@@ -215,6 +225,7 @@ try {
       { timeout: 5000 },
     );
     assert.equal(new URL(page.url()).hash, '#journey');
+    await page.waitForSelector('.story-art.ink .lit .accents', { timeout: 2000 });
     await page.goBack();
     await at(0);
     await page.click('.talk');

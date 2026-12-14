@@ -16,14 +16,42 @@ if (!reduce.matches && 'IntersectionObserver' in window) {
   for (const drawing of $$('.note')) observer.observe(drawing);
 }
 
-// A return to the desk brings back the steam without running an idle loop.
-$('.desk-scene')?.addEventListener('pointerenter', () => {
-  if (reduce.matches) return;
-  const wisps = $('.steam').getAnimations({ subtree: true });
-  if (wisps.every((wisp) => wisp.playState === 'finished')) {
-    for (const wisp of wisps) wisp.play();
+// On small screens each drawing scrolls past. The sticky desktop scene instead
+// gets its timing from the active paragraph in the story.
+if (!reduce.matches && 'IntersectionObserver' in window) {
+  const threshold = 0.35;
+  const inView = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio < threshold) continue;
+        entry.target.classList.replace('waiting', 'ink');
+        inView.unobserve(entry.target);
+      }
+    },
+    { threshold },
+  );
+  for (const drawing of $$('.story-art, .accents')) {
+    if (drawing.parentElement.closest('.story-art')) continue;
+    drawing.classList.add('waiting');
+    inView.observe(drawing);
   }
-});
+}
+
+// Replay only on a deliberate return. Let an in-progress drawing finish.
+for (const scene of $$('.spread, .desk-scene')) {
+  const details = $('.steam', scene) || $('.accents', scene);
+  if (!details) continue;
+  const replay = () => {
+    if (reduce.matches) return;
+    // The card's scale transition starts on the same pointer event.
+    const marks = details.getAnimations({ subtree: true }).filter((effect) => effect.animationName);
+    if (marks.every((mark) => mark.playState === 'finished')) {
+      for (const mark of marks) mark.play();
+    }
+  };
+  scene.addEventListener('pointerenter', replay);
+  scene.addEventListener('focus', replay);
+}
 
 // Match the visible sketch to the case study, including on browser Back.
 // Only name it for the snapshot so offscreen projects never fly across the page.

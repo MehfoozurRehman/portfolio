@@ -85,7 +85,11 @@ if (time) {
     hour: '2-digit',
     minute: '2-digit',
   });
-  const tick = () => (time.textContent = clock.format(new Date()));
+  const tick = () => {
+    time.textContent = clock.format(new Date());
+    const hour = Number(time.textContent.slice(0, 2));
+    document.body.classList.toggle('evening', hour >= 18 || hour < 6);
+  };
   tick();
   setInterval(tick, 30000);
 }

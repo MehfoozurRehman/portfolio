@@ -1,4 +1,5 @@
 import { note } from './margins.mjs';
+import { farewell, windowSky } from './accents.mjs';
 import { email, github, linkedin, projects } from './content.mjs';
 
 import { labels } from './casebook.mjs';
@@ -61,6 +62,7 @@ function page(content, sub) {
 function intro() {
   const art = `<div class="desk-scene">
 <img class="portrait" src="assets/portrait-pencil.webp" fetchpriority="high" width="1536" height="1024" alt="Pencil portrait of Mehfooz-ur-Rehman working at his laptop in Samundri">
+${windowSky}
 <svg class="steam" viewBox="0 0 1536 1024" aria-hidden="true">
   <path pathLength="1" d="M945 823C921 781 988 775 945 724Q925 698 950 674"/>
   <path pathLength="1" d="M968 823C1008 774 919 766 969 701Q985 680 968 660"/>
@@ -74,7 +76,7 @@ ${art}<div class="baseline">${place}${cv}</div>
 </div></section>`;
 }
 import { middle, preview } from './middle.mjs';
-const contact = `<section id="contact"><div class="wrap"><img class="signoff" width="1220" height="614" src="assets/contact-pencil.webp" loading="lazy" alt=""><small>Get in touch</small><h2>Let’s talk.</h2><div class="address"><a href="mailto:${email}">${email}</a> <button id="copy" aria-label="Copy email">${icon('copy')}</button></div><div id="feedback" role="status"></div><div class="links">${ext(github, 'GitHub')}${ext(linkedin, 'LinkedIn')}${cv}</div></div></section>`;
+const contact = `<section id="contact"><div class="wrap"><div class="signoff"><img width="1220" height="614" src="assets/contact-pencil.webp" loading="lazy" alt="">${farewell}</div><small>Get in touch</small><h2>Let’s talk.</h2><div class="address"><a href="mailto:${email}">${email}</a> <button id="copy" aria-label="Copy email">${icon('copy')}</button></div><div id="feedback" role="status"></div><div class="links">${ext(github, 'GitHub')}${ext(linkedin, 'LinkedIn')}${cv}</div></div></section>`;
 export function front() {
   return page(intro() + middle({ icon, cv, ext }) + contact);
 }
