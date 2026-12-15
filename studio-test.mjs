@@ -134,6 +134,8 @@ try {
     assert.equal(new URL(page.url()).hash, '#journey');
     assert.equal(await page.$('.sound,#offset'), null);
     assert(await page.$('#journey a[href="night-aida.html"]'));
+    assert.match(await page.$eval('.future', (el) => el.textContent), /WhatsApp ordering is the next step and isn’t live/);
+    assert(await page.$('.future a[href="https://github.com/MehfoozurRehman/karobari"]'));
     await page.click('.future summary');
     assert(await page.$('.future details[open]'));
     assert.match(await page.$eval('.future details p', (el) => el.textContent), /deliver two Zinger burgers/);
