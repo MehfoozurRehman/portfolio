@@ -86,6 +86,15 @@ function sketch(key, base) {
 export const preview = (i) => sketch(i === 3 ? 'q0' : i === 6 ? 'q1' : 'w' + i, 'vista');
 const heading = (label, title) => `<div class="title"><span>${label}</span><h2>${title}</h2></div>`;
 const link = (i) => 'night-' + projects[i].id + '.html';
+const capabilities = [
+  ['chart', 'Web apps & dashboards', 'Give your team one place to manage fees, orders or other daily operations.', 'See the LeadProfit dashboard', 'night-leadprofit.html'],
+  ['phone', 'Mobile & desktop apps', 'Build for iOS, Android or the desktop, including tools people need when the internet drops.', 'See Schooliee’s offline tools', 'night-schooliee.html'],
+  ['chat', 'Integrations & automation', 'Connect the systems you already use so routine work, like sending receipts, happens in the background.', 'See the WhatsApp gateway', 'night-gateway.html'],
+  ['spark', 'AI-assisted workflows', 'Explore how an assistant could answer questions, search a catalog or collect an order inside the tools people already use.', 'Explore the Karobari concept', '#next'],
+];
+function capabilityGuide(icon) {
+  return `<section class="wrap" id="capabilities" aria-labelledby="capabilities-heading"><div class="title"><span>Work with me</span><h2 id="capabilities-heading">What I can build for you</h2></div><ul class="capability-list">${capabilities.map(([symbol, title, text, proof, href]) => `<li>${icon(symbol)}<h3>${title}</h3><p>${text}</p><a href="${href}">${proof} ${icon('right')}</a></li>`).join('')}</ul></section>`;
+}
 function work(icon) {
   return `<section class="wrap" id="work">${note('pencil', 'right', 8)}${note('plane', 'left', 58)}${note('tea', 'right', 91)}${heading('Selected work', 'Things I’ve built')}
 ${[0, 3, 1].map((i, j) => `<a class="spread" href="${link(i)}">${preview(i)}<div class="pitch"><small>0${j + 1} &nbsp; / &nbsp; ${projects[i].type}</small><h3>${projects[i].name}</h3><p>${captions[i]}</p><span>Read case study ${icon('arrow')}</span></div></a>`).join('')}</section>
@@ -132,4 +141,4 @@ const career = ({
 <section id="skills"><div class="wrap"><div class="skill-title"><h2>How I build</h2>${ext(github, 'GitHub')}</div><p class="method">At LeadProfit I worked with Knockout.js and Meteor.js, and at Devscot I picked up Next.js. AI is now part of our daily work at Devscot. I’m using it here, too, to turn memories and old photos into the illustrated story you just read.</p><div class="craft" data-slider><div class="layers">${skills.map(([name], i) => `<button data-select="${i}" aria-pressed="${!i}">${icon(['box', 'phone', 'code', 'chart'][i])}${name}</button>`).join('')}</div><div aria-live="polite">${skills.map(([, tools, body], i) => `<div data-slide ${i ? 'hidden' : ''}><h3>${tools}</h3><p>${body}</p></div>`).join('')}</div></div></div></section>
 <section id="reviews" class="wrap" data-slider><h2 class="sr">Recommendations</h2><div class="quote-mark" aria-hidden="true">“</div><div class="testimony" aria-live="polite">${quotes.map(([photo, name, title, text], i) => `<figure data-slide ${i ? 'hidden' : ''}><blockquote>${text}</blockquote><figcaption>${photo ? '<img src="assets/' + photo + '" alt="" loading="lazy">' : '<b class="initial" aria-hidden="true">b</b>'}<div>${name}<span>${title}</span></div></figcaption></figure>`).join('')}</div><div class="readers"><button data-step="-1" aria-label="Previous recommendation">${icon('back')}</button><button data-step="1" aria-label="Next recommendation">${icon('right')}</button></div></section>`;
 export const middle = (helpers) =>
-  work(helpers.icon) + journey(helpers.icon) + photos + career(helpers) + future;
+  capabilityGuide(helpers.icon) + work(helpers.icon) + journey(helpers.icon) + photos + career(helpers) + future;

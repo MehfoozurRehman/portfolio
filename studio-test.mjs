@@ -56,7 +56,16 @@ try {
     await go(id);
     assert.equal(await page.evaluate(() => document.getAnimations().length), 0, 'Reduced motion on load');
     assert.equal(await page.$('.accents.waiting'), null, 'Static illustrations never wait for a scroll');
-    assert.equal((await page.$$('main>section')).length, 10);
+    assert.equal((await page.$$('main>section')).length, 11);
+    assert.deepEqual(
+      await page.$$eval('#capabilities li a', (links) => links.map((a) => a.getAttribute('href'))),
+      ['night-leadprofit.html', 'night-schooliee.html', 'night-gateway.html', '#next'],
+    );
+    await page.click('.greeting a[href="#capabilities"]');
+    assert.equal(new URL(page.url()).hash, '#capabilities');
+    await page.click('#capabilities a[href="night-gateway.html"]');
+    assert.match(new URL(page.url()).pathname, /night-gateway\.html$/);
+    await go(id);
     assert.equal(await page.$eval('h1', (e) => e.textContent), 'Mehfooz-ur-Rehman.');
     assert.equal((await page.$$('.memory')).length, story.length);
     assert.equal((await page.$$('#work a,#more a[href^="night-"]')).length, projects.length);
@@ -94,6 +103,11 @@ try {
         ),
         'Header overlap at ' + width,
       );
+      if (width === 390 || width === 1440) {
+        const guide = await page.$('#capabilities');
+        await guide.screenshot({ path: 'shots/' + id + '-capabilities-' + width + '.jpg', quality: 86 });
+        await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+      }
       if (width === 390 || width === 820)
         await page.screenshot({ path: 'shots/' + id + '-' + width + '.jpg', quality: 85 });
       if (width === 390)
@@ -211,6 +225,7 @@ try {
     await page.mouse.move(550, 400);
     await page.mouse.wheel({ deltaY: 120 });
     await at(280);
+    await page.$eval('.spread .w0', (el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await page.waitForSelector('.spread .w0 .accents.ink', { timeout: 2000 });
     await page.evaluate(() => {
       window.scrollTo({ top: 0, behavior: 'instant' });

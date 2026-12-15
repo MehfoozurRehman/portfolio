@@ -35,6 +35,7 @@ const header = (sub) => {
   return `<header><div class="wrap"><a class="logo" aria-label="Mehfooz-ur-Rehman home" href="${to}#top">${monogram}<b>Mehfooz-ur-Rehman</b></a>
 <nav id="menu">${[
     ['work', 'Work'],
+    ['capabilities', 'What I build'],
     ['journey', 'My story'],
     ['experience', 'Experience'],
   ]
@@ -44,7 +45,7 @@ const header = (sub) => {
 };
 function page(content, sub) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="theme-color" content="#fcfbf7"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${sub ? sub + ' — ' : ''}Mehfooz-ur-Rehman · Full-stack developer</title><meta name="description" content="Full-stack developer from Samundri, Pakistan. Explore my work on Schooliee, Risala and LeadProfit, and how I went from teaching AutoCAD to building software.">
+<title>${sub ? sub + ' — ' : ''}Mehfooz-ur-Rehman · Full-stack developer</title><meta name="description" content="Mehfooz-ur-Rehman builds web, mobile and desktop products, business integrations and AI-assisted workflows. Explore case studies from six years of development.">
 <link rel="icon" href="assets/mr.svg">
 <link rel="stylesheet" href="studio.css"><script defer src="site.js"></script><script defer src="flow.js"></script><script defer src="studio.js"></script></head>
 <body id="top" class="paper ${sub ? 'sub' : ''}"><a class="skip" href="#main">Skip to content</a>${header(sub)}<main id="main">${content}</main>
@@ -69,14 +70,14 @@ ${windowSky}
   <path pathLength="1" d="M991 823C971 782 1020 777 992 732"/>
 </svg></div>`;
   const underline = `<svg class="flourish" aria-hidden="true" viewBox="0 0 268 18" preserveAspectRatio="none"><path pathLength="1" d="M3 13Q58 4 155 5T265 9Q176 6 107 13" stroke-width="2.4"/><path pathLength="1" d="M9 15Q137 -2 261 8" stroke-width="1" opacity=".55"/></svg>`;
-  const lead = `<div class="salam">Salam, I’m<svg viewBox="0 0 32 29" aria-hidden="true"><path pathLength="1" d="M3 16 7 3m3 17L23 6m-9 20 14-5"/></svg></div><h1 aria-label="Mehfooz-ur-Rehman">Mehfooz<span class="sr">-</span><br>ur-<span class="surname">Rehman${underline}</span><span>.</span></h1><p>I’m a <strong>full-stack developer</strong> from Samundri. For six years I’ve built web, mobile and desktop apps and the services behind them.</p>`;
+  const lead = `<div class="salam">Salam, I’m<svg viewBox="0 0 32 29" aria-hidden="true"><path pathLength="1" d="M3 16 7 3m3 17L23 6m-9 20 14-5"/></svg></div><h1 aria-label="Mehfooz-ur-Rehman">Mehfooz<span class="sr">-</span><br>ur-<span class="surname">Rehman${underline}</span><span>.</span></h1><p>I’m a <strong>full-stack developer</strong> from Samundri. For six years I’ve built apps that help people run schools, manage orders and keep everyday work moving.</p>`;
   return `<section class="intro">${note('branch', 'left', 58)}${note('birds', 'right', 7)}<div class="wrap">
-<div class="greeting">${lead}<div class="cta"><a class="primary" href="#work">See my work ${icon('down')}</a><a href="#journey">My story ${icon('right')}</a></div></div>
+<div class="greeting">${lead}<div class="cta"><a class="primary" href="#work">See my work ${icon('down')}</a><a href="#capabilities">What I can build for you ${icon('right')}</a></div></div>
 ${art}<div class="baseline">${place}${cv}</div>
 </div></section>`;
 }
 import { middle, preview } from './middle.mjs';
-const contact = `<section id="contact"><div class="wrap"><div class="signoff"><img width="1220" height="614" src="assets/contact-pencil.webp" loading="lazy" alt="">${farewell}</div><small>Get in touch</small><h2>Let’s talk.</h2><div class="address"><a href="mailto:${email}">${email}</a> <button id="copy" aria-label="Copy email">${icon('copy')}</button></div><div id="feedback" role="status"></div><div class="links">${ext(github, 'GitHub')}${ext(linkedin, 'LinkedIn')}${cv}</div></div></section>`;
+const contact = `<section id="contact"><div class="wrap"><div class="signoff"><img width="1220" height="614" src="assets/contact-pencil.webp" loading="lazy" alt="">${farewell}</div><small>Get in touch</small><h2>Let’s talk.</h2><p class="project-inquiry">What are you building, or what’s slowing your team down?</p><div class="address"><a href="mailto:${email}">${email}</a> <button id="copy" aria-label="Copy email">${icon('copy')}</button></div><div id="feedback" role="status"></div><div class="links">${ext(github, 'GitHub')}${ext(linkedin, 'LinkedIn')}${cv}</div></div></section>`;
 export function front() {
   return page(intro() + middle({ icon, cv, ext }) + contact);
 }

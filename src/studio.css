@@ -970,6 +970,64 @@ article section h2,
 .title h2 {
   font-size: clamp(34px, 3.4vw, 52px);
 }
+#capabilities {
+  margin-top: clamp(40px, 5vw, 76px);
+}
+.capability-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 2.5vw, 38px);
+  list-style: none;
+  padding: 0;
+  margin: clamp(22px, 3vw, 38px) 0 0;
+}
+.capability-list li {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.capability-list li > svg {
+  color: var(--color);
+}
+.capability-list h3 {
+  font-size: clamp(18px, 1.45vw, 22px);
+}
+.capability-list p {
+  margin: 0 0 4px;
+  line-height: 1.55;
+  font-size: 15px;
+}
+.capability-list a {
+  justify-content: flex-start;
+  margin-top: auto;
+  min-height: 32px;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+.capability-list a:hover {
+  text-decoration-color: currentColor;
+}
+.capability-list a svg {
+  width: 15px;
+  height: 15px;
+}
+#contact .project-inquiry {
+  margin: 8px 0 18px;
+}
+@media (max-width: 1000px) {
+  .capability-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .capability-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 #work {
   margin-top: clamp(46px, 4.5vw, 76px);
 }
