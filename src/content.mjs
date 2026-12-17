@@ -8,15 +8,16 @@ export const projects = [
     lead: 'We started Schooliee because schools in Pakistan were struggling to manage their finances. A single payment from a parent shows why.',
     role: 'Full-stack developer',
     url: 'https://www.schooliee.com',
+    references: [['Parent app', 'https://app.schooliee.com/features/parent-mobile-app/'], ['App Store', 'https://apps.apple.com/sa/app/schooliee/id6761752126']],
     stack: 'React, TanStack Start, Expo, Electron, SQLite, Prisma, MongoDB',
     challenge:
       'Two children attend the same school. Their fees are different. Their parent brings one payment that covers all of one child’s fees and part of the other’s. The family needs one receipt. The office needs a separate, accurate balance for each child.',
     decision:
-      'I worked on the flow from issuing a fee challan to collecting the money. The cashier can see outstanding charges for the whole family and choose which ones to settle. Schooliee records each child’s share against the same receipt.',
+      'We asked schools how they collected fees and paid staff, then adapted the software to the processes they already used. I worked on the flow from issuing a fee challan to collecting the money. The cashier can see outstanding charges for the whole family and choose which ones to settle. Schooliee records each child’s share against the same receipt.',
     tradeoff:
       'If a parent pays more than the family owes, the office can keep the difference as an advance. That makes correcting an old receipt more complicated. If another payment has already used the credit, the cashier has to correct that payment first. Otherwise the same money could be spent twice.',
     result:
-      'The family leaves with an itemised receipt. The school can check outstanding fees by student, review collections and track expenses in the ledger. We built the desktop tools to keep the office working even when the internet drops.',
+      'The family leaves with an itemised receipt. The school can check outstanding fees by student, review collections and track expenses in the ledger. We built the desktop tools to keep the office working even when the internet drops. The Devscot team also published a mobile app where families can check fees, attendance and results.',
   },
   {
     id: 'leadprofit',
@@ -92,7 +93,8 @@ export const projects = [
     tradeoff:
       'The same question came up in a fitness coaching app. The interface could be shared, but connecting to a phone’s health data depended on its platform. I used HealthKit on iOS and Google Fit on Android, alongside Apollo for the app’s GraphQL data.',
     result:
-      'Across my mobile work I’ve released more than ten apps on iOS and Android. These two projects show different parts of that work, from organising a trip around someone’s role to connecting an app to the services on their phone.',
+      'My mobile work also includes the Android release and Urdu and Arabic interfaces for My Islamic Reminders, a team project. The Devscot team’s Schooliee app is publicly available on iPhone and iPad.',
+    references: [['Schooliee on the App Store', 'https://apps.apple.com/sa/app/schooliee/id6761752126'], ['My Islamic Reminders', 'https://apps.apple.com/gb/app/my-islamic-reminders/id6761538514']],
   },
   {
     id: 'gateway',
@@ -136,7 +138,7 @@ export const jobs = [
     'Devscot',
     'Lead Full-Stack Product Developer',
     'Dec 2020 – Present',
-    'I joined as an intern in my third semester. Today I lead full-stack development here. Our team has worked with more than 400 clients, from individuals on Fiverr to other software houses.',
+    'I joined as an intern in my third semester. Today I lead full-stack development here. My work with the team spans school finance, email infrastructure and web apps for other software houses.',
     [
       [
         'Schooliee',
