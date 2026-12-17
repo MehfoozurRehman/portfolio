@@ -24,3 +24,15 @@ Open [localhost on port 5187](http://127.0.0.1:5187). The dev server rebuilds on
 `pnpm build` recreates `dist/` from the source files. Run `pnpm preview` to serve that build on port 5187 after stopping the dev server.
 
 GitHub Actions builds and deploys pushes to `main` to Firebase Hosting. For a manual production deployment, sign in with the Firebase CLI and run `pnpm run deploy`. Only `dist/` is served.
+
+## Analytics
+
+The canonical Firebase hostname uses Simple Analytics for pageviews and standard UTM attribution. Local and preview hosts, Do Not Track and Global Privacy Control do not load analytics. Section links such as `#contact` are not separate pages.
+
+Custom events send fixed names only, without any extra metadata:
+- `hero_inquiry_click` and `hero_work_click`: homepage primary and secondary actions.
+- `offer_dashboard_click`, `offer_whatsapp_click` and `offer_expo_click`: service-offer clicks. Both Expo links count toward the same event.
+- `contact_email_click` and `contact_copy_email_click`: contact intent. These do not confirm an email was sent.
+- `case_demo_start`: first actual control interaction per case page load. Headings, jump links and scrolling do not count.
+
+Run `pnpm test:analytics` to check against an intercepted fake analytics endpoint. It sends nothing to the real dashboard.

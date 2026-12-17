@@ -9,6 +9,7 @@
     "build": "node build.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 5187 --strictPort",
     "test": "node studio-test.mjs",
+    "test:analytics": "node scripts/test-analytics.mjs",
     "generate:cv": "uv run --with reportlab --with pypdf resume.py",
     "deploy": "pnpm build && firebase deploy --only hosting:mehfooz-ur-rehman --project mehfooz-ur-rehman"
   },

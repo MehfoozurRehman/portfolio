@@ -91,13 +91,13 @@ export const preview = (i, placement = 'spread') =>
 const heading = (label, title) => `<div class="title"><span>${label}</span><h2>${title}</h2></div>`;
 const link = (i) => 'night-' + projects[i].id + '.html';
 const capabilities = [
-  ['chart', 'Web apps & dashboards', 'Give your team one place to manage fees, orders or other daily operations.', 'See the LeadProfit dashboard', 'night-leadprofit.html', 'Get a dashboard', 'https://contra.com/s/LbvrFEWs-nextjs-dashboard-for-your-existing-data'],
-  ['phone', 'Mobile & desktop apps', 'Build for iOS, Android or the desktop, including tools people need when the internet drops.', 'See the Schooliee app on the App Store', 'https://apps.apple.com/sa/app/schooliee/id6761752126', 'Get help with an Expo release on Contra', expoOfferUrl],
-  ['chat', 'Integrations & automation', 'Connect the systems you already use so routine work, like sending receipts, happens in the background.', 'See the WhatsApp gateway', 'night-gateway.html', 'Get WhatsApp automation', 'https://contra.com/s/gE2UWbbm-whats-app-notifications-and-api-automation'],
+  ['chart', 'Web apps & dashboards', 'Give your team one place to manage fees, orders or other daily operations.', 'See the LeadProfit dashboard', 'night-leadprofit.html', 'Get a dashboard', 'https://contra.com/s/LbvrFEWs-nextjs-dashboard-for-your-existing-data', 'offer_dashboard_click'],
+  ['phone', 'Mobile & desktop apps', 'Build for iOS, Android or the desktop, including tools people need when the internet drops.', 'See the Schooliee app on the App Store', 'https://apps.apple.com/sa/app/schooliee/id6761752126', 'Get help with an Expo release on Contra', expoOfferUrl, 'offer_expo_click'],
+  ['chat', 'Integrations & automation', 'Connect the systems you already use so routine work, like sending receipts, happens in the background.', 'See the WhatsApp gateway', 'night-gateway.html', 'Get WhatsApp automation', 'https://contra.com/s/gE2UWbbm-whats-app-notifications-and-api-automation', 'offer_whatsapp_click'],
   ['spark', 'AI-assisted workflows', 'Use a model where it saves manual work, like helping a restaurant set up a storefront and import its menu.', 'See the Karobari prototype', '#next'],
 ];
 function capabilityGuide(icon) {
-  return `<section class="wrap" id="capabilities" aria-labelledby="capabilities-heading"><div class="title"><span>Work with me</span><h2 id="capabilities-heading">What I can build for you</h2></div><ul class="capability-list">${capabilities.map(([symbol, title, text, proof, href, offer, offerHref]) => `<li>${icon(symbol)}<h3>${title}</h3><p>${text}</p><a href="${href}">${proof} ${icon('right')}</a>${offer ? `<a class="capability-offer" href="${offerHref}">${offer} ${icon('arrow')}</a>` : ''}</li>`).join('')}</ul></section>`;
+  return `<section class="wrap" id="capabilities" aria-labelledby="capabilities-heading"><div class="title"><span>Work with me</span><h2 id="capabilities-heading">What I can build for you</h2></div><ul class="capability-list">${capabilities.map(([symbol, title, text, proof, href, offer, offerHref, offerEvent]) => `<li>${icon(symbol)}<h3>${title}</h3><p>${text}</p><a href="${href}">${proof} ${icon('right')}</a>${offer ? `<a class="capability-offer" href="${offerHref}" data-portfolio-event="${offerEvent}">${offer} ${icon('arrow')}</a>` : ''}</li>`).join('')}</ul></section>`;
 }
 function work(icon) {
   return `<section class="wrap" id="work">${note('pencil', 'right', 8)}${note('plane', 'left', 58)}${note('tea', 'right', 91)}${heading('Selected work', 'Things I’ve built')}
