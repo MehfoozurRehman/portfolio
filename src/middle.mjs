@@ -92,7 +92,7 @@ const heading = (label, title) => `<div class="title"><span>${label}</span><h2>$
 const link = (i) => 'night-' + projects[i].id + '.html';
 const capabilities = [
   ['chart', 'Web apps & dashboards', 'Give your team one place to manage fees, orders or other daily operations.', 'See the LeadProfit dashboard', 'night-leadprofit.html', 'Get a dashboard', 'https://contra.com/s/LbvrFEWs-nextjs-dashboard-for-your-existing-data'],
-  ['phone', 'Mobile & desktop apps', 'Build for iOS, Android or the desktop, including tools people need when the internet drops.', 'See the Schooliee app on the App Store', 'https://apps.apple.com/sa/app/schooliee/id6761752126'],
+  ['phone', 'Mobile & desktop apps', 'Build for iOS, Android or the desktop, including tools people need when the internet drops.', 'See the Schooliee app on the App Store', 'https://apps.apple.com/sa/app/schooliee/id6761752126', 'Get help with an Expo release on Contra', 'https://contra.com/s/cOWsW7Ze-expo-release-blocker-fix?r=mehfoozurrehman'],
   ['chat', 'Integrations & automation', 'Connect the systems you already use so routine work, like sending receipts, happens in the background.', 'See the WhatsApp gateway', 'night-gateway.html', 'Get WhatsApp automation', 'https://contra.com/s/gE2UWbbm-whats-app-notifications-and-api-automation'],
   ['spark', 'AI-assisted workflows', 'Use a model where it saves manual work, like helping a restaurant set up a storefront and import its menu.', 'See the Karobari prototype', '#next'],
 ];

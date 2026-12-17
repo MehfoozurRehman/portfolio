@@ -63,6 +63,7 @@ try {
         'night-leadprofit.html',
         'https://contra.com/s/LbvrFEWs-nextjs-dashboard-for-your-existing-data',
         'https://apps.apple.com/sa/app/schooliee/id6761752126',
+        'https://contra.com/s/cOWsW7Ze-expo-release-blocker-fix?r=mehfoozurrehman',
         'night-gateway.html',
         'https://contra.com/s/gE2UWbbm-whats-app-notifications-and-api-automation',
         '#next',
@@ -94,7 +95,11 @@ try {
       const offers = await page.$$eval('#capabilities .capability-offer', (links) =>
         links.map((a) => ({ height: a.offsetHeight, href: a.getAttribute('href'), proof: a.previousElementSibling?.getAttribute('href') })),
       );
-      assert.deepEqual(offers.map((offer) => offer.proof), ['night-leadprofit.html', 'night-gateway.html']);
+      assert.deepEqual(offers.map((offer) => offer.proof), [
+        'night-leadprofit.html',
+        'https://apps.apple.com/sa/app/schooliee/id6761752126',
+        'night-gateway.html',
+      ]);
       assert(offers.every((offer) => offer.height >= 44 && offer.href.startsWith('https://contra.com/s/')));
       await size(width, 'index');
     }
