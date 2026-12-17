@@ -1,7 +1,7 @@
 import { art as artImage } from './art.mjs';
 import { note } from './margins.mjs';
 import { accent } from './accents.mjs';
-import { projects, jobs, quotes, github, linkedin } from './content.mjs';
+import { projects, jobs, quotes, github, linkedin, expoOfferUrl } from './content.mjs';
 import { story } from './life.mjs';
 
 const places = [
@@ -21,10 +21,10 @@ const memories = [
   'Light falling on classroom desks',
 ];
 const captions = [
-  'Schools were struggling to keep track of fees and expenses. We built Schooliee so the office could take one payment from a parent and still know what each child owed.',
-  'I used to look for products to sell on Amazon. Later I helped sellers see what they earned on each order after shipping, fees and the cost of the goods.',
+  'I worked on the fee collection flow so a school can take one family payment and still track what each child owes.',
+  'I helped connect Amazon orders to a dashboard that shows sellers what each sale earned after shipping, fees and product costs.',
   'We built this software house’s main website, the dashboard its team uses to update it and the API behind both.',
-  'A client had about twenty domains and hardly any mail. We built one inbox where email costs follow usage, so keeping a quiet address open doesn’t mean paying for another subscription.',
+  'I worked on connecting multiple business domains to one inbox and built an outbox that keeps unsent replies safe when the connection drops.',
   'I built different trip screens for brokers, drivers and shippers, and connected a coaching app to health data on iOS and Android.',
   'I built a queue that sends fee receipts to families while the school office serves the next parent.',
 ];
@@ -92,7 +92,7 @@ const heading = (label, title) => `<div class="title"><span>${label}</span><h2>$
 const link = (i) => 'night-' + projects[i].id + '.html';
 const capabilities = [
   ['chart', 'Web apps & dashboards', 'Give your team one place to manage fees, orders or other daily operations.', 'See the LeadProfit dashboard', 'night-leadprofit.html', 'Get a dashboard', 'https://contra.com/s/LbvrFEWs-nextjs-dashboard-for-your-existing-data'],
-  ['phone', 'Mobile & desktop apps', 'Build for iOS, Android or the desktop, including tools people need when the internet drops.', 'See the Schooliee app on the App Store', 'https://apps.apple.com/sa/app/schooliee/id6761752126', 'Get help with an Expo release on Contra', 'https://contra.com/s/cOWsW7Ze-expo-release-blocker-fix?r=mehfoozurrehman'],
+  ['phone', 'Mobile & desktop apps', 'Build for iOS, Android or the desktop, including tools people need when the internet drops.', 'See the Schooliee app on the App Store', 'https://apps.apple.com/sa/app/schooliee/id6761752126', 'Get help with an Expo release on Contra', expoOfferUrl],
   ['chat', 'Integrations & automation', 'Connect the systems you already use so routine work, like sending receipts, happens in the background.', 'See the WhatsApp gateway', 'night-gateway.html', 'Get WhatsApp automation', 'https://contra.com/s/gE2UWbbm-whats-app-notifications-and-api-automation'],
   ['spark', 'AI-assisted workflows', 'Use a model where it saves manual work, like helping a restaurant set up a storefront and import its menu.', 'See the Karobari prototype', '#next'],
 ];

@@ -287,6 +287,12 @@ nav a:hover:after {
   line-height: 1.58;
   letter-spacing: -0.012em;
 }
+.hero-credential {
+  display: block;
+  margin-top: 9px;
+  color: var(--soft);
+  font-size: 0.875em;
+}
 .cta,
 .links {
   gap: 30px;
@@ -1028,7 +1034,36 @@ article section h2,
   height: 15px;
 }
 #contact .project-inquiry {
+  max-width: min(100%, 380px);
   margin: 8px 0 18px;
+}
+#contact .contact-example {
+  max-width: min(100%, 390px);
+  position: relative;
+  margin: 0 0 20px;
+  color: var(--soft);
+  line-height: 1.55;
+}
+#contact .contact-example a {
+  justify-content: flex-start;
+  color: var(--color);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+article .case-contribution {
+  max-width: none;
+  margin: 42px 0 0;
+}
+.case-contribution ul {
+  margin: 14px 0 0;
+  padding-left: 1.3em;
+  line-height: 1.6;
+}
+.case-contribution li + li {
+  margin-top: 7px;
+}
+.case-contribution + .demo {
+  margin-top: 28px;
 }
 @media (max-width: 1000px) {
   .capability-list {

@@ -1,6 +1,12 @@
+export const expoOfferUrl = 'https://contra.com/s/cOWsW7Ze-expo-release-blocker-fix?r=mehfoozurrehman';
+
 export const projects = [
   {
     id: 'schooliee',
+    contributions: [
+      'Worked on the path from issuing fee challans to collecting one payment for a family.',
+      'Helped the office record each child’s share against one receipt while keeping their balances separate.',
+    ],
     name: 'Schooliee',
     type: 'School finance',
     platform: 'Web · Mobile · Desktop',
@@ -21,6 +27,10 @@ export const projects = [
   },
   {
     id: 'leadprofit',
+    contributions: [
+      'Helped connect Amazon order data to the seller dashboard.',
+      'Worked on the APIs and order views that showed shipping, fees and profit separately.',
+    ],
     name: 'LeadProfit',
     type: 'Amazon seller finances',
     platform: 'Web · API',
@@ -59,6 +69,10 @@ export const projects = [
   },
   {
     id: 'risala',
+    contributions: [
+      'Worked on domain verification and routing incoming email to the right inbox.',
+      'Built the offline outbox that saves unsent replies across reloads.',
+    ],
     name: 'Risala',
     type: 'Usage-based email',
     platform: 'Web · Desktop',
@@ -98,6 +112,10 @@ export const projects = [
   },
   {
     id: 'gateway',
+    contributions: [
+      'Built the desktop client and the background service that processes outgoing messages.',
+      'Connected payment events to the queue so staff could move on to the next family.',
+    ],
     name: 'WhatsApp Gateway',
     type: 'School messaging',
     platform: 'Desktop · API',

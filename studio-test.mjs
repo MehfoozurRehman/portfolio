@@ -74,6 +74,11 @@ try {
       email: el.textContent,
     }));
     assert.equal(contactLink.href, 'mailto:' + contactLink.email + '?subject=Portfolio%20project%20inquiry');
+    assert.match(await page.$eval('#contact .project-inquiry', (el) => el.textContent), /what done looks like.*when you need it/);
+    assert.equal(
+      await page.$eval('#contact .contact-example a', (el) => el.getAttribute('href')),
+      'https://contra.com/s/cOWsW7Ze-expo-release-blocker-fix?r=mehfoozurrehman',
+    );
     for (const width of [1440, 390]) {
       await page.setViewport({ width, height: 900 });
       await go('index');
@@ -90,8 +95,11 @@ try {
       sources.flatMap((source) => source.srcset.split(',').map((item) => item.trim().split(' ')[0])),
     );
     assert(allCandidates.every((file) => existsSync('dist/' + file)));
-    await page.click('.greeting a[href="#capabilities"]');
-      assert.equal(new URL(page.url()).hash, '#capabilities');
+    await page.click('.greeting a.primary[href="#contact"]');
+    assert.equal(new URL(page.url()).hash, '#contact');
+    await go('index');
+    await page.click('.greeting a[href="#work"]');
+    assert.equal(new URL(page.url()).hash, '#work');
       const offers = await page.$$eval('#capabilities .capability-offer', (links) =>
         links.map((a) => ({ height: a.offsetHeight, href: a.getAttribute('href'), proof: a.previousElementSibling?.getAttribute('href') })),
       );
@@ -105,8 +113,8 @@ try {
     }
     await page.setViewport({ width: 1440, height: 900 });
     await go(id);
-    await page.click('.greeting a[href="#capabilities"]');
-    assert.equal(new URL(page.url()).hash, '#capabilities');
+    await page.click('.greeting a[href="#work"]');
+    assert.equal(new URL(page.url()).hash, '#work');
     await page.click('#capabilities a[href="night-gateway.html"]');
     assert.match(new URL(page.url()).pathname, /night-gateway[.]html$/);
     assert.equal(await page.$eval('.study-head img', (el) => el.fetchPriority), 'high');
@@ -211,6 +219,14 @@ try {
       await go(slug);
       assert.equal(await page.$eval('article h1', (e) => e.textContent), p.title);
       for (const w of [1440, 820, 390, 320]) await size(w, slug);
+      if (p.contributions) {
+        assert.equal((await page.$$('.case-contribution li')).length, 2);
+        assert(await page.evaluate(() => {
+          const proof = document.querySelector('.case-contribution');
+          const sample = document.querySelector('#try');
+          return proof.nextElementSibling === sample && sample.querySelector('.hint');
+        }));
+      }
       if (p.id === 'schooliee') {
         await key('#payment', 'End', '#credit', 'Rs 1,500');
         await key('#payment', 'Home', '#sara', 'Rs 3,000');

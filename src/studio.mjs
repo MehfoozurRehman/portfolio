@@ -1,7 +1,7 @@
 import { art as artImage } from './art.mjs';
 import { note } from './margins.mjs';
 import { farewell, windowSky } from './accents.mjs';
-import { email, github, linkedin, projects } from './content.mjs';
+import { email, github, linkedin, projects, expoOfferUrl } from './content.mjs';
 
 import { labels } from './casebook.mjs';
 import { demo } from './demos.mjs';
@@ -46,7 +46,7 @@ const header = (sub) => {
 };
 function page(content, sub) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="theme-color" content="#fcfbf7"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${sub ? sub + ' — ' : ''}Mehfooz-ur-Rehman · Full-stack developer</title><meta name="description" content="Mehfooz-ur-Rehman builds web, mobile and desktop products, business integrations and AI-assisted workflows. Explore case studies from six years of development.">
+<title>${sub ? sub + ' — ' : ''}Mehfooz-ur-Rehman · Full-stack developer</title><meta name="description" content="Mehfooz-ur-Rehman builds dashboards, fixes Expo releases and automates business workflows. Explore real projects and what he worked on.">
 <link rel="icon" href="assets/mr.svg">
 <link rel="stylesheet" href="studio.css"><script defer src="site.js"></script><script defer src="flow.js"></script><script defer src="studio.js"></script></head>
 <body id="top" class="paper ${sub ? 'sub' : ''}"><a class="skip" href="#main">Skip to content</a>${header(sub)}<main id="main">${content}</main>
@@ -71,26 +71,31 @@ ${windowSky}
   <path pathLength="1" d="M991 823C971 782 1020 777 992 732"/>
 </svg></div>`;
   const underline = `<svg class="flourish" aria-hidden="true" viewBox="0 0 268 18" preserveAspectRatio="none"><path pathLength="1" d="M3 13Q58 4 155 5T265 9Q176 6 107 13" stroke-width="2.4"/><path pathLength="1" d="M9 15Q137 -2 261 8" stroke-width="1" opacity=".55"/></svg>`;
-  const lead = `<div class="salam">Salam, I’m<svg viewBox="0 0 32 29" aria-hidden="true"><path pathLength="1" d="M3 16 7 3m3 17L23 6m-9 20 14-5"/></svg></div><h1 aria-label="Mehfooz-ur-Rehman">Mehfooz<span class="sr">-</span><br>ur-<span class="surname">Rehman${underline}</span><span>.</span></h1><p>I’m a <strong>full-stack developer</strong> from Samundri. For six years I’ve built apps that help people run schools, manage orders and keep everyday work moving.</p>`;
+  const lead = `<div class="salam">Salam, I’m<svg viewBox="0 0 32 29" aria-hidden="true"><path pathLength="1" d="M3 16 7 3m3 17L23 6m-9 20 14-5"/></svg></div><h1 aria-label="Mehfooz-ur-Rehman">Mehfooz<span class="sr">-</span><br>ur-<span class="surname">Rehman${underline}</span><span>.</span></h1><p>I build dashboards, fix Expo releases, and automate the work your team still does by hand.<span class="hero-credential">Full-stack developer from Samundri. Six years building software.</span></p>`;
   return `<section class="intro">${note('branch', 'left', 58)}${note('birds', 'right', 7)}<div class="wrap">
-<div class="greeting">${lead}<div class="cta"><a class="primary" href="#work">See my work ${icon('down')}</a><a href="#capabilities">What I can build for you ${icon('right')}</a></div></div>
+<div class="greeting">${lead}<div class="cta"><a class="primary" href="#contact">Tell me what’s stuck ${icon('arrow')}</a><a href="#work">See my work ${icon('down')}</a></div></div>
 ${art}<div class="baseline">${place}${cv}</div>
 </div></section>`;
 }
 import { middle, preview } from './middle.mjs';
-const contact = `<section id="contact"><div class="wrap"><div class="signoff">${artImage('contact-pencil', { width: 1220, height: 610, alt: '', sizes: '(max-width: 590px) 82vw, (max-width: 760px) 512px, (max-width: 1430px) 44vw, 627px' })}${farewell}</div><small>Get in touch</small><h2>Let’s talk.</h2><p class="project-inquiry">What are you building, or what’s slowing your team down?</p><div class="address"><a href="mailto:${email}?subject=Portfolio%20project%20inquiry">${email}</a> <button id="copy" aria-label="Copy email">${icon('copy')}</button></div><div id="feedback" role="status"></div><div class="links">${ext(github, 'GitHub')}${ext(linkedin, 'LinkedIn')}${cv}</div></div></section>`;
+const contact = `<section id="contact"><div class="wrap"><div class="signoff">${artImage('contact-pencil', { width: 1220, height: 610, alt: '', sizes: '(max-width: 590px) 82vw, (max-width: 760px) 512px, (max-width: 1430px) 44vw, 627px' })}${farewell}</div><small>Get in touch</small><h2>Let’s talk.</h2><p class="project-inquiry">Tell me what’s stuck, what done looks like, and when you need it. A few lines are enough.</p><div class="address"><a href="mailto:${email}?subject=Portfolio%20project%20inquiry">${email}</a> <button id="copy" aria-label="Copy email">${icon('copy')}</button></div><div id="feedback" role="status"></div><p class="contact-example">Just one Expo release blocker? ${ext(expoOfferUrl, 'See the $160 fixed-scope offer on Contra')}</p><div class="links">${ext(github, 'GitHub')}${ext(linkedin, 'LinkedIn')}${cv}</div></div></section>`;
 export function front() {
   return page(intro() + middle({ icon, cv, ext }) + contact);
 }
 export function project(p, i) {
   const next = projects[(i + 1) % projects.length];
   const part = (j, s) => `<section><h2>${labels[i][j]}</h2><p>${s}</p></section>`;
+  const sample = demo(p.id).replace('class="demo"', 'id="try" class="demo"');
+  const contribution = p.contributions
+    ? `<section class="case-contribution" aria-labelledby="case-contribution-heading"><h2 id="case-contribution-heading">What I worked on</h2><ul>${p.contributions.map((item) => `<li>${item}</li>`).join('')}</ul></section>`
+    : '';
   return page(
-    `<article class="wrap">${note('branch', 'left', 23)}${note('pencil', 'right', 57)}${note('birds', 'left', 85)}<a href="index.html#work">${icon('back')} All projects</a><div class="duo study-head"><div><small>${p.name} &nbsp; / &nbsp; ${p.type}</small><h1>${p.title}</h1><p>${p.lead}</p><a href="#try">Try the example ${icon('down')}</a></div>${preview(i, 'case')}</div><div class="facts"><div><small>My role</small>${p.role}</div><div><small>Tools</small>${p.stack}</div><div>${p.url ? ext(p.url, 'Visit site') : p.platform}${p.repo ? ext(p.repo, 'Source code') : ''}${(p.references || []).map(([label, href]) => ext(href, label)).join('')}</div></div>
+    `<article class="wrap">${note('branch', 'left', 23)}${note('pencil', 'right', 57)}${note('birds', 'left', 85)}<a href="index.html#work">${icon('back')} All projects</a><div class="duo study-head"><div><small>${p.name} &nbsp; / &nbsp; ${p.type}</small><h1>${p.title}</h1><p>${p.lead}</p><a href="#try">${p.contributions ? 'Try the sample workflow' : 'Try the example'} ${icon('down')}</a></div>${preview(i, 'case')}</div><div class="facts"><div><small>My role</small>${p.role}</div><div><small>Tools</small>${p.stack}</div><div>${p.url ? ext(p.url, 'Visit site') : p.platform}${p.repo ? ext(p.repo, 'Source code') : ''}${(p.references || []).map(([label, href]) => ext(href, label)).join('')}</div></div>
+${contribution}${p.contributions ? sample : ''}
 ${part(0, p.challenge)}${part(1, p.decision)}
 ${i < 2 ? `<figure class="site-shot"><img loading="lazy" alt="${p.name} website" src="assets/${p.id}.webp"><figcaption>${p.name} · Public website</figcaption></figure>` : ''}
 ${part(2, p.tradeoff)}
-${demo(p.id).replace('class="demo"', 'id="try" class="demo"')}${part(3, p.result)}<div class="next"><a href="index.html#contact">Let’s talk ${icon('arrow')}</a><a href="night-${next.id}.html">Next · ${next.name} ${icon('right')}</a></div></article>`,
+${p.contributions ? '' : sample}${part(3, p.result)}<div class="next"><a href="index.html#contact">Let’s talk ${icon('arrow')}</a><a href="night-${next.id}.html">Next · ${next.name} ${icon('right')}</a></div></article>`,
     p.name,
   );
 }
