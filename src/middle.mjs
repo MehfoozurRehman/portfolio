@@ -41,6 +41,18 @@ const publicWork = [
     'I split a shop’s work between a desktop till with barcode entry and a web dashboard for managing shops and reviewing payments. Both apps share a codebase.',
   ],
   [
+    'Attendance integration',
+    null,
+    'Integration sample',
+    'One swipe should make one attendance record. The bridge stores each swipe once, so a retried webhook cannot clock someone in twice. An operator can review unmatched records.',
+  ],
+  [
+    'WhatsApp Issue Bridge',
+    null,
+    'Local demo',
+    'A browser extension and a local Windows service turn selected chat reports into GitHub issues. Gemini helps draft the issue. This runs locally, not as a hosted service.',
+  ],
+  [
     'Shorty CLI',
     'shorty-cli',
     'Node.js',
@@ -48,7 +60,7 @@ const publicWork = [
   ],
 ];
 function notebook(icon) {
-  return `<div class="notebook"><h3>Open on GitHub</h3><div>${publicWork.map(([title, repo, platform, body]) => `<details name="github-notes"><summary><b>${title}</b><span>${platform}</span>${icon('plus')}</summary><div><p>${body}</p><a href="${github}/${repo}" rel="noopener" target="_blank">View source ${icon('arrow')}</a></div></details>`).join('')}</div></div>`;
+  return `<div class="notebook"><h3>Selected code &amp; engineering notes</h3><div>${publicWork.map(([title, repo, platform, body]) => `<details name="github-notes"><summary><b>${title}</b><span>${platform}</span>${icon('plus')}</summary><div><p>${body}</p>${repo ? `<a href="${github}/${repo}" rel="noopener" target="_blank">View source ${icon('arrow')}</a>` : ''}</div></details>`).join('')}</div><p><a href="${github}" rel="noopener" target="_blank">Browse my GitHub ${icon('arrow')}</a></p></div>`;
 }
 const chapters = [
   'A laptop and envelopes in flight',
@@ -88,7 +100,7 @@ const heading = (label, title) => `<div class="title"><span>${label}</span><h2>$
 const link = (i) => 'night-' + projects[i].id + '.html';
 const capabilities = [
   ['chart', 'Web apps & dashboards', 'Give your team one place to manage fees, orders or other daily operations.', 'See the LeadProfit dashboard', 'night-leadprofit.html', 'Get a dashboard', 'https://contra.com/s/LbvrFEWs-nextjs-dashboard-for-your-existing-data'],
-  ['phone', 'Mobile & desktop apps', 'Build for iOS, Android or the desktop, including tools people need when the internet drops.', 'See Schooliee’s offline tools', 'night-schooliee.html'],
+  ['phone', 'Mobile & desktop apps', 'Build for iOS, Android or the desktop, including tools people need when the internet drops.', 'See the Schooliee app on the App Store', 'https://apps.apple.com/sa/app/schooliee/id6761752126'],
   ['chat', 'Integrations & automation', 'Connect the systems you already use so routine work, like sending receipts, happens in the background.', 'See the WhatsApp gateway', 'night-gateway.html', 'Get WhatsApp automation', 'https://contra.com/s/gE2UWbbm-whats-app-notifications-and-api-automation'],
   ['spark', 'AI-assisted workflows', 'Use a model where it saves manual work, like helping a restaurant set up a storefront and import its menu.', 'See the Karobari prototype', '#next'],
 ];
