@@ -77,7 +77,7 @@ ${art}<div class="baseline">${place}${cv}</div>
 </div></section>`;
 }
 import { middle, preview } from './middle.mjs';
-const contact = `<section id="contact"><div class="wrap"><div class="signoff"><img width="1220" height="614" src="assets/contact-pencil.webp" loading="lazy" alt="">${farewell}</div><small>Get in touch</small><h2>Let’s talk.</h2><p class="project-inquiry">What are you building, or what’s slowing your team down?</p><div class="address"><a href="mailto:${email}">${email}</a> <button id="copy" aria-label="Copy email">${icon('copy')}</button></div><div id="feedback" role="status"></div><div class="links">${ext(github, 'GitHub')}${ext(linkedin, 'LinkedIn')}${cv}</div></div></section>`;
+const contact = `<section id="contact"><div class="wrap"><div class="signoff"><img width="1220" height="614" src="assets/contact-pencil.webp" loading="lazy" alt="">${farewell}</div><small>Get in touch</small><h2>Let’s talk.</h2><p class="project-inquiry">What are you building, or what’s slowing your team down?</p><div class="address"><a href="mailto:${email}?subject=Portfolio%20project%20inquiry">${email}</a> <button id="copy" aria-label="Copy email">${icon('copy')}</button></div><div id="feedback" role="status"></div><div class="links">${ext(github, 'GitHub')}${ext(linkedin, 'LinkedIn')}${cv}</div></div></section>`;
 export function front() {
   return page(intro() + middle({ icon, cv, ext }) + contact);
 }

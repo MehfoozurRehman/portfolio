@@ -59,8 +59,34 @@ try {
     assert.equal((await page.$$('main>section')).length, 11);
     assert.deepEqual(
       await page.$$eval('#capabilities li a', (links) => links.map((a) => a.getAttribute('href'))),
-      ['night-leadprofit.html', 'night-schooliee.html', 'night-gateway.html', '#next'],
+      [
+        'night-leadprofit.html',
+        'https://contra.com/s/LbvrFEWs-nextjs-dashboard-for-your-existing-data',
+        'night-schooliee.html',
+        'night-gateway.html',
+        'https://contra.com/s/gE2UWbbm-whats-app-notifications-and-api-automation',
+        '#next',
+      ],
     );
+    const contactLink = await page.$eval('#contact .address a', (el) => ({
+      href: el.getAttribute('href'),
+      email: el.textContent,
+    }));
+    assert.equal(contactLink.href, 'mailto:' + contactLink.email + '?subject=Portfolio%20project%20inquiry');
+    for (const width of [1440, 390]) {
+      await page.setViewport({ width, height: 900 });
+      await go('index');
+      await page.click('.greeting a[href="#capabilities"]');
+      assert.equal(new URL(page.url()).hash, '#capabilities');
+      const offers = await page.$$eval('#capabilities .capability-offer', (links) =>
+        links.map((a) => ({ height: a.offsetHeight, href: a.getAttribute('href'), proof: a.previousElementSibling?.getAttribute('href') })),
+      );
+      assert.deepEqual(offers.map((offer) => offer.proof), ['night-leadprofit.html', 'night-gateway.html']);
+      assert(offers.every((offer) => offer.height >= 44 && offer.href.startsWith('https://contra.com/s/')));
+      await size(width, 'index');
+    }
+    await page.setViewport({ width: 1440, height: 900 });
+    await go(id);
     await page.click('.greeting a[href="#capabilities"]');
     assert.equal(new URL(page.url()).hash, '#capabilities');
     await page.click('#capabilities a[href="night-gateway.html"]');

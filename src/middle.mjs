@@ -87,13 +87,13 @@ export const preview = (i) => sketch(i === 3 ? 'q0' : i === 6 ? 'q1' : 'w' + i, 
 const heading = (label, title) => `<div class="title"><span>${label}</span><h2>${title}</h2></div>`;
 const link = (i) => 'night-' + projects[i].id + '.html';
 const capabilities = [
-  ['chart', 'Web apps & dashboards', 'Give your team one place to manage fees, orders or other daily operations.', 'See the LeadProfit dashboard', 'night-leadprofit.html'],
+  ['chart', 'Web apps & dashboards', 'Give your team one place to manage fees, orders or other daily operations.', 'See the LeadProfit dashboard', 'night-leadprofit.html', 'Get a dashboard', 'https://contra.com/s/LbvrFEWs-nextjs-dashboard-for-your-existing-data'],
   ['phone', 'Mobile & desktop apps', 'Build for iOS, Android or the desktop, including tools people need when the internet drops.', 'See Schooliee’s offline tools', 'night-schooliee.html'],
-  ['chat', 'Integrations & automation', 'Connect the systems you already use so routine work, like sending receipts, happens in the background.', 'See the WhatsApp gateway', 'night-gateway.html'],
+  ['chat', 'Integrations & automation', 'Connect the systems you already use so routine work, like sending receipts, happens in the background.', 'See the WhatsApp gateway', 'night-gateway.html', 'Get WhatsApp automation', 'https://contra.com/s/gE2UWbbm-whats-app-notifications-and-api-automation'],
   ['spark', 'AI-assisted workflows', 'Use a model where it saves manual work, like helping a restaurant set up a storefront and import its menu.', 'See the Karobari prototype', '#next'],
 ];
 function capabilityGuide(icon) {
-  return `<section class="wrap" id="capabilities" aria-labelledby="capabilities-heading"><div class="title"><span>Work with me</span><h2 id="capabilities-heading">What I can build for you</h2></div><ul class="capability-list">${capabilities.map(([symbol, title, text, proof, href]) => `<li>${icon(symbol)}<h3>${title}</h3><p>${text}</p><a href="${href}">${proof} ${icon('right')}</a></li>`).join('')}</ul></section>`;
+  return `<section class="wrap" id="capabilities" aria-labelledby="capabilities-heading"><div class="title"><span>Work with me</span><h2 id="capabilities-heading">What I can build for you</h2></div><ul class="capability-list">${capabilities.map(([symbol, title, text, proof, href, offer, offerHref]) => `<li>${icon(symbol)}<h3>${title}</h3><p>${text}</p><a href="${href}">${proof} ${icon('right')}</a>${offer ? `<a class="capability-offer" href="${offerHref}">${offer} ${icon('arrow')}</a>` : ''}</li>`).join('')}</ul></section>`;
 }
 function work(icon) {
   return `<section class="wrap" id="work">${note('pencil', 'right', 8)}${note('plane', 'left', 58)}${note('tea', 'right', 91)}${heading('Selected work', 'Things I’ve built')}

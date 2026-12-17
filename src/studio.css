@@ -1008,6 +1008,18 @@ article section h2,
   text-decoration-color: var(--line);
   text-underline-offset: 4px;
 }
+.capability-list a.capability-offer {
+  margin-top: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-height: 44px;
+  color: var(--color);
+  text-decoration: none;
+}
+.capability-list a.capability-offer:hover {
+  border-color: currentColor;
+}
 .capability-list a:hover {
   text-decoration-color: currentColor;
 }
