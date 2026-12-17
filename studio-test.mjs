@@ -62,7 +62,7 @@ try {
       [
         'night-leadprofit.html',
         'https://contra.com/s/LbvrFEWs-nextjs-dashboard-for-your-existing-data',
-        'night-schooliee.html',
+        'https://apps.apple.com/sa/app/schooliee/id6761752126',
         'night-gateway.html',
         'https://contra.com/s/gE2UWbbm-whats-app-notifications-and-api-automation',
         '#next',
@@ -76,7 +76,20 @@ try {
     for (const width of [1440, 390]) {
       await page.setViewport({ width, height: 900 });
       await go('index');
-      await page.click('.greeting a[href="#capabilities"]');
+      const portrait = await page.$eval('.portrait', (el) => ({
+      currentSrc: el.currentSrc,
+      priority: el.fetchPriority,
+      height: el.getBoundingClientRect().height,
+      loaded: el.complete && el.naturalWidth > 0,
+    }));
+    assert.match(portrait.currentSrc, /portrait-pencil-768[.]avif$/);
+    assert.equal(portrait.priority, 'high');
+    assert(portrait.loaded && portrait.height > 0);
+    const allCandidates = await page.$$eval('picture source', (sources) =>
+      sources.flatMap((source) => source.srcset.split(',').map((item) => item.trim().split(' ')[0])),
+    );
+    assert(allCandidates.every((file) => existsSync('dist/' + file)));
+    await page.click('.greeting a[href="#capabilities"]');
       assert.equal(new URL(page.url()).hash, '#capabilities');
       const offers = await page.$$eval('#capabilities .capability-offer', (links) =>
         links.map((a) => ({ height: a.offsetHeight, href: a.getAttribute('href'), proof: a.previousElementSibling?.getAttribute('href') })),
@@ -90,7 +103,8 @@ try {
     await page.click('.greeting a[href="#capabilities"]');
     assert.equal(new URL(page.url()).hash, '#capabilities');
     await page.click('#capabilities a[href="night-gateway.html"]');
-    assert.match(new URL(page.url()).pathname, /night-gateway\.html$/);
+    assert.match(new URL(page.url()).pathname, /night-gateway[.]html$/);
+    assert.equal(await page.$eval('.study-head img', (el) => el.fetchPriority), 'high');
     await go(id);
     assert.equal(await page.$eval('h1', (e) => e.textContent), 'Mehfooz-ur-Rehman.');
     assert.equal((await page.$$('.memory')).length, story.length);
@@ -153,7 +167,13 @@ try {
     assert(await page.$('.photoline img[src="assets/camera-roll.webp"]'));
     for (const entry of await page.$$('.notebook summary')) {
       await entry.click();
-      assert.equal((await page.$$('.notebook details[open] a')).length, 1);
+      const expanded = await entry.evaluate((el) => ({
+        label: el.querySelector('b')?.textContent,
+        open: el.parentElement?.open,
+        links: el.parentElement?.querySelectorAll('a').length,
+      }));
+      assert(expanded.open);
+      assert.equal(expanded.links, ['Attendance integration', 'WhatsApp Issue Bridge'].includes(expanded.label) ? 0 : 1);
     }
     await page.click('.toggle');
     await page.click('nav a[href="#journey"]');

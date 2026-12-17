@@ -1856,10 +1856,10 @@ blockquote {
     animation-delay: 190ms;
   }
   .desk-scene {
-    animation: develop 1.05s ease-out;
+    animation: develop 0.44s ease-out;
   }
   @keyframes develop {
-    from { opacity: 0.42; scale: 0.987; }
+    from { opacity: 0.82; scale: 0.987; }
     to { opacity: 1; scale: 1; }
   }
   .salam path,

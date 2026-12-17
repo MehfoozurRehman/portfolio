@@ -1,3 +1,4 @@
+import { art as artImage } from './art.mjs';
 import { note } from './margins.mjs';
 import { farewell, windowSky } from './accents.mjs';
 import { email, github, linkedin, projects } from './content.mjs';
@@ -62,7 +63,7 @@ function page(content, sub) {
 }
 function intro() {
   const art = `<div class="desk-scene">
-<img class="portrait" src="assets/portrait-pencil.webp" fetchpriority="high" width="1536" height="1024" alt="Pencil portrait of Mehfooz-ur-Rehman working at his laptop in Samundri">
+${artImage('portrait-pencil', { className: 'portrait', width: 1536, height: 1024, alt: 'Pencil portrait of Mehfooz-ur-Rehman working at his laptop in Samundri', sizes: '(max-width: 625px) 92vw, (max-width: 760px) 572px, (max-width: 1020px) 51vw, (max-width: 1430px) 50vw, 708px', critical: true })}
 ${windowSky}
 <svg class="steam" viewBox="0 0 1536 1024" aria-hidden="true">
   <path pathLength="1" d="M945 823C921 781 988 775 945 724Q925 698 950 674"/>
@@ -77,7 +78,7 @@ ${art}<div class="baseline">${place}${cv}</div>
 </div></section>`;
 }
 import { middle, preview } from './middle.mjs';
-const contact = `<section id="contact"><div class="wrap"><div class="signoff"><img width="1220" height="614" src="assets/contact-pencil.webp" loading="lazy" alt="">${farewell}</div><small>Get in touch</small><h2>Let’s talk.</h2><p class="project-inquiry">What are you building, or what’s slowing your team down?</p><div class="address"><a href="mailto:${email}?subject=Portfolio%20project%20inquiry">${email}</a> <button id="copy" aria-label="Copy email">${icon('copy')}</button></div><div id="feedback" role="status"></div><div class="links">${ext(github, 'GitHub')}${ext(linkedin, 'LinkedIn')}${cv}</div></div></section>`;
+const contact = `<section id="contact"><div class="wrap"><div class="signoff">${artImage('contact-pencil', { width: 1220, height: 610, alt: '', sizes: '(max-width: 590px) 82vw, (max-width: 760px) 512px, (max-width: 1430px) 44vw, 627px' })}${farewell}</div><small>Get in touch</small><h2>Let’s talk.</h2><p class="project-inquiry">What are you building, or what’s slowing your team down?</p><div class="address"><a href="mailto:${email}?subject=Portfolio%20project%20inquiry">${email}</a> <button id="copy" aria-label="Copy email">${icon('copy')}</button></div><div id="feedback" role="status"></div><div class="links">${ext(github, 'GitHub')}${ext(linkedin, 'LinkedIn')}${cv}</div></div></section>`;
 export function front() {
   return page(intro() + middle({ icon, cv, ext }) + contact);
 }
@@ -85,7 +86,7 @@ export function project(p, i) {
   const next = projects[(i + 1) % projects.length];
   const part = (j, s) => `<section><h2>${labels[i][j]}</h2><p>${s}</p></section>`;
   return page(
-    `<article class="wrap">${note('branch', 'left', 23)}${note('pencil', 'right', 57)}${note('birds', 'left', 85)}<a href="index.html#work">${icon('back')} All projects</a><div class="duo study-head"><div><small>${p.name} &nbsp; / &nbsp; ${p.type}</small><h1>${p.title}</h1><p>${p.lead}</p><a href="#try">Try the example ${icon('down')}</a></div>${preview(i)}</div><div class="facts"><div><small>My role</small>${p.role}</div><div><small>Tools</small>${p.stack}</div><div>${p.url ? ext(p.url, 'Visit site') : p.platform}${p.repo ? ext(p.repo, 'Source code') : ''}${(p.references || []).map(([label, href]) => ext(href, label)).join('')}</div></div>
+    `<article class="wrap">${note('branch', 'left', 23)}${note('pencil', 'right', 57)}${note('birds', 'left', 85)}<a href="index.html#work">${icon('back')} All projects</a><div class="duo study-head"><div><small>${p.name} &nbsp; / &nbsp; ${p.type}</small><h1>${p.title}</h1><p>${p.lead}</p><a href="#try">Try the example ${icon('down')}</a></div>${preview(i, 'case')}</div><div class="facts"><div><small>My role</small>${p.role}</div><div><small>Tools</small>${p.stack}</div><div>${p.url ? ext(p.url, 'Visit site') : p.platform}${p.repo ? ext(p.repo, 'Source code') : ''}${(p.references || []).map(([label, href]) => ext(href, label)).join('')}</div></div>
 ${part(0, p.challenge)}${part(1, p.decision)}
 ${i < 2 ? `<figure class="site-shot"><img loading="lazy" alt="${p.name} website" src="assets/${p.id}.webp"><figcaption>${p.name} · Public website</figcaption></figure>` : ''}
 ${part(2, p.tradeoff)}

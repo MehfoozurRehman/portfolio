@@ -1,3 +1,4 @@
+import { art as artImage } from './art.mjs';
 import { note } from './margins.mjs';
 import { accent } from './accents.mjs';
 import { projects, jobs, quotes, github, linkedin } from './content.mjs';
@@ -67,9 +68,15 @@ const chapters = [
   'A magnifying glass over job applications',
   'A multimeter and electrical tools',
 ];
-function sketch(key, base) {
+const cropSizes = {
+  spread: '(max-width: 625px) 176vw, (max-width: 760px) 1100px, (max-width: 1430px) 91vw, 1300px',
+  short: '(max-width: 625px) 176vw, (max-width: 760px) 1100px, (max-width: 1430px) 55vw, 735px',
+  case: '(max-width: 625px) 176vw, (max-width: 760px) 1100px, (max-width: 1430px) 83vw, 1091px',
+  story: '(max-width: 442px) 264vw, (max-width: 760px) 1170px, (max-width: 1430px) 122vw, 1705px',
+};
+function sketch(key, base, placement = key[0] === 'r' || key === 'friends' ? 'story' : 'spread') {
   const i = Number(key[1]);
-  const [sheet, alt, w, h] =
+  const [sheet, alt, width, height] =
     key === 'friends'
       ? ['friends', 'Arslan sketching an interface, me coding and Fahad at the family gold shop', 1448, 1086]
       : key[0] === 'q'
@@ -77,25 +84,10 @@ function sketch(key, base) {
         : key[0] === 'r'
           ? ['story-pencil', memories[i], 1774, 887]
           : ['work-pencil', places[i], 1536, 1024];
-  return (
-    '<div class="' +
-    base +
-    ' ' +
-    key +
-    '"><img loading="lazy" src="assets/' +
-    sheet +
-    '.webp" width="' +
-    w +
-    '" height="' +
-    h +
-    '" alt="Pencil sketch · ' +
-    alt +
-    '">' +
-    accent(key) +
-    '</div>'
-  );
+  return `<div class="${base} ${key}">${artImage(sheet, { width, height, alt: 'Pencil sketch · ' + alt, sizes: cropSizes[placement], critical: placement === 'case' })}${accent(key)}</div>`;
 }
-export const preview = (i) => sketch(i === 3 ? 'q0' : i === 6 ? 'q1' : 'w' + i, 'vista');
+export const preview = (i, placement = 'spread') =>
+  sketch(i === 3 ? 'q0' : i === 6 ? 'q1' : 'w' + i, 'vista', placement);
 const heading = (label, title) => `<div class="title"><span>${label}</span><h2>${title}</h2></div>`;
 const link = (i) => 'night-' + projects[i].id + '.html';
 const capabilities = [
@@ -110,7 +102,7 @@ function capabilityGuide(icon) {
 function work(icon) {
   return `<section class="wrap" id="work">${note('pencil', 'right', 8)}${note('plane', 'left', 58)}${note('tea', 'right', 91)}${heading('Selected work', 'Things I’ve built')}
 ${[0, 3, 1].map((i, j) => `<a class="spread" href="${link(i)}">${preview(i)}<div class="pitch"><small>0${j + 1} &nbsp; / &nbsp; ${projects[i].type}</small><h3>${projects[i].name}</h3><p>${captions[i]}</p><span>Read case study ${icon('arrow')}</span></div></a>`).join('')}</section>
-<section id="more" class="wrap"><h2>More from my desk</h2><div class="shorts">${[2, 4, 5].map((i) => `<a class="short" href="${link(i)}">${preview(i)}<h3>${projects[i].name} ${icon('arrow')}</h3><p>${captions[i]}</p></a>`).join('')}</div><a class="first-work" href="${link(6)}">My first team project · AIDA Pro ${icon('arrow')}</a>${notebook(icon)}</section>`;
+<section id="more" class="wrap"><h2>More from my desk</h2><div class="shorts">${[2, 4, 5].map((i) => `<a class="short" href="${link(i)}">${preview(i, 'short')}<h3>${projects[i].name} ${icon('arrow')}</h3><p>${captions[i]}</p></a>`).join('')}</div><a class="first-work" href="${link(6)}">My first team project · AIDA Pro ${icon('arrow')}</a>${notebook(icon)}</section>`;
 }
 const future = `<section class="future" id="next">${note('plane', 'left', 60)}<div class="wrap"><div><small>In development · AI-assisted ordering tools</small><h2>Karobari</h2><p>I’m building Karobari so a restaurant can set up its own storefront, manage its menu and track orders. The development version includes AI-assisted setup and menu import, so a restaurant owner doesn’t have to enter everything by hand.</p><p>WhatsApp ordering is the next step and isn’t live. Imagine asking a burger shop in Samundri for something spicy for two. An assistant could find a match on the menu and help place the order, while the owner keeps track of orders in one dashboard.</p>
 <details><summary><span lang="ur" dir="rtl">دو زنگر برگر گھر بھجوا دیں گے؟</span><span>Translate</span></summary><p>Can you deliver two Zinger burgers to my house?</p></details>
@@ -120,7 +112,7 @@ function journey(icon) {
   return `<section class="wrap" id="journey">${note('birds', 'left', 2)}${note('compass', 'right', 16)}${note('pencil', 'left', 36)}${note('tea', 'right', 54)}${note('branch', 'left', 70)}${note('plane', 'right', 85)}${heading('My story', 'It started in Samundri')}
 <div class="past"><div class="story-art" aria-hidden="true">${story.map((item, i) => sketch(item[3], 'recollection scene-' + i)).join('')}</div><div class="path">${story.map(([date, title, body, key, slug, schedule], i) => `<div class="memory" data-moment="${i}">${sketch(key, 'recollection')}<small>${date}</small><h3>${title}</h3><p>${body}</p>${schedule ? `<dl class="hours">${schedule.map(([when, what]) => `<div><dt>${when}</dt><dd>${what}</dd></div>`).join('')}</dl>` : ''}${slug ? `<a href="night-${slug}.html">Explore ${projects.find((p) => p.id === slug).name} ${icon('arrow')}</a>` : ''}</div>`).join('')}</div></div></section>`;
 }
-const photos = `<section class="wrap" id="about">${note('birds', 'right', -7)}<h2>From my camera roll</h2><figure class="photoline"><img width="1774" height="887" src="assets/camera-roll.webp" loading="lazy" alt="Three pencil sketches from my photos. Me in a school tie, my laptop and backpack in April 2021, and me at work in a cap."><figcaption><span>An early portrait</span><span>10 April 2021</span><span>At my desk</span></figcaption></figure></section>`;
+const photos = `<section class="wrap" id="about">${note('birds', 'right', -7)}<h2>From my camera roll</h2><figure class="photoline">${artImage('camera-roll', { width: 1774, height: 887, alt: 'Three pencil sketches from my photos. Me in a school tie, my laptop and backpack in April 2021, and me at work in a cap.', sizes: '(max-width: 625px) 88vw, (max-width: 760px) 550px, (max-width: 980px) 88vw, (max-width: 1430px) 81vw, 1160px' })}<figcaption><span>An early portrait</span><span>10 April 2021</span><span>At my desk</span></figcaption></figure></section>`;
 const skills = [
   [
     'Web',
