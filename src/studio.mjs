@@ -85,7 +85,7 @@ export function project(p, i) {
   const next = projects[(i + 1) % projects.length];
   const part = (j, s) => `<section><h2>${labels[i][j]}</h2><p>${s}</p></section>`;
   return page(
-    `<article class="wrap">${note('branch', 'left', 23)}${note('pencil', 'right', 57)}${note('birds', 'left', 85)}<a href="index.html#work">${icon('back')} All projects</a><div class="duo study-head"><div><small>${p.name} &nbsp; / &nbsp; ${p.type}</small><h1>${p.title}</h1><p>${p.lead}</p><a href="#try">Try the example ${icon('down')}</a></div>${preview(i)}</div><div class="facts"><div><small>My role</small>${p.role}</div><div><small>Tools</small>${p.stack}</div><div>${p.url ? ext(p.url, 'Visit site') : p.platform}${p.repo ? ext(p.repo, 'Source code') : ''}</div></div>
+    `<article class="wrap">${note('branch', 'left', 23)}${note('pencil', 'right', 57)}${note('birds', 'left', 85)}<a href="index.html#work">${icon('back')} All projects</a><div class="duo study-head"><div><small>${p.name} &nbsp; / &nbsp; ${p.type}</small><h1>${p.title}</h1><p>${p.lead}</p><a href="#try">Try the example ${icon('down')}</a></div>${preview(i)}</div><div class="facts"><div><small>My role</small>${p.role}</div><div><small>Tools</small>${p.stack}</div><div>${p.url ? ext(p.url, 'Visit site') : p.platform}${p.repo ? ext(p.repo, 'Source code') : ''}${(p.references || []).map(([label, href]) => ext(href, label)).join('')}</div></div>
 ${part(0, p.challenge)}${part(1, p.decision)}
 ${i < 2 ? `<figure class="site-shot"><img loading="lazy" alt="${p.name} website" src="assets/${p.id}.webp"><figcaption>${p.name} · Public website</figcaption></figure>` : ''}
 ${part(2, p.tradeoff)}
