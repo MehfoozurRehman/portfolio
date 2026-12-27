@@ -33,9 +33,10 @@ yarn-error.log*
 # session working copy of the 3D build (concepts, scratch), not part of the site
 /portfolio-3d
 
+.env
 
+.env*
 !.env.example
 
 # Local design drafts and unpublished references
 /.local-archive/
-config.bat
