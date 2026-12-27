@@ -9,6 +9,8 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import simpleSplit
 from reportlab.pdfgen import canvas
 
+import utils.transport
+import utils.session
 root = Path(__file__).resolve().parent
 source = json.loads(subprocess.check_output([
     'node', '--input-type=module', '-e',
